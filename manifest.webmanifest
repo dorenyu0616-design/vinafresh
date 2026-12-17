@@ -1,10 +1,11 @@
 {
-  "name": "Vina Fresh",
+  "name": "Vina Fresh 비나후레시",
   "short_name": "Vina Fresh",
+  "description": "베트남 신선식품 장보기 몰 · 신선배송 · 5개 국어",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#1B5E3A",
-  "theme_color": "#1B5E3A",
+  "background_color": "#FFFFFF",
+  "theme_color": "#5F0080",
   "icons": [
     {
       "src": "icon-192.png",
