@@ -1,0 +1,2635 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B5E3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vina Fresh">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Vina Fresh 비나후레시</title>
+<style>
+/* ============================================================
+   Vina Fresh — customer mall
+   deep forest green · warm cream · coral accents
+   ============================================================ */
+:root{
+  --green:#1B5E3A;
+  --green-2:#1E5B3A;
+  --green-deep:#14492C;
+  --cream:#F7F6F2;
+  --card:#FFFFFF;
+  --line:#E6E6DF;
+  --mint:#E8EFEA;
+  --mint-2:#DDE8E1;
+  --coral:#E05A2B;
+  --coral-soft:#FBEDE7;
+  --ink:#1B211C;
+  --muted:#6D756E;
+  --muted-2:#9AA39A;
+  --danger:#C0392B;
+  --radius:16px;
+  --radius-sm:12px;
+  --nav-h:60px;
+  --shadow:0 6px 18px rgba(20,47,32,.06);
+  --brand-grad:linear-gradient(135deg,#1E5B3A 0%,#123B26 100%);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --green:#4CA87A;
+    --green-2:#3E9068;
+    --green-deep:#0E3522;
+    --cream:#0F1310;
+    --card:#181D18;
+    --line:#2A322A;
+    --mint:#1E2A23;
+    --mint-2:#25332B;
+    --coral:#F0784B;
+    --coral-soft:#31201A;
+    --ink:#E8ECE5;
+    --muted:#9FA9A1;
+    --muted-2:#78827B;
+    --danger:#F07862;
+    --shadow:0 6px 18px rgba(0,0,0,.35);
+    --brand-grad:linear-gradient(135deg,#1E5B3A 0%,#0E3522 100%);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  overflow-wrap:break-word;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.45;letter-spacing:-.01em;
+  overscroll-behavior-y:contain;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+input,textarea,select{font:inherit;color:inherit}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
+a{color:inherit}
+img,svg{display:block}
+svg{overflow:visible}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- shell ---------- */
+#app{min-height:100vh;min-height:100dvh}
+#app.has-nav{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 16px)}
+#app.has-bar{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+.page{max-width:720px;margin:0 auto}
+.pad{padding-left:16px;padding-right:16px}
+
+html[lang="ko"] body{word-break:keep-all}
+
+/* ---------- header ---------- */
+.hdr{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;max-width:720px;margin:0 auto;
+  background:var(--cream);
+}
+.hdr.scrolled{box-shadow:0 1px 0 var(--line)}
+.hdr .grow{flex:1;min-width:0}
+.hdr h1{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.02em;text-align:center}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.brand .mark{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;flex:0 0 30px}
+.brand b{font-size:18px;font-weight:800;letter-spacing:-.025em;white-space:nowrap}
+.iconbtn{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  color:var(--ink);flex:0 0 38px;
+}
+.iconbtn.ring{background:var(--card);border:1px solid var(--line)}
+.iconbtn:active{background:var(--mint)}
+
+.langpill{
+  display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;
+  border-radius:999px;background:var(--card);border:1px solid var(--line);
+  font-size:12.5px;font-weight:600;color:var(--ink);flex:0 0 auto;
+}
+.langpill svg{opacity:.6}
+
+/* ---------- search ---------- */
+.searchbox{
+  display:flex;align-items:center;gap:9px;height:46px;padding:0 14px;
+  border-radius:var(--radius-sm);background:var(--card);border:1px solid var(--line);
+  color:var(--muted-2);
+}
+.searchbox input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:14.5px;color:var(--ink);letter-spacing:-.01em}
+.searchbox input::placeholder{color:var(--muted-2)}
+.searchbox.focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(27,94,58,.08)}
+
+/* ---------- banners ---------- */
+.banners{position:relative;margin-top:14px}
+.btrack{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px}
+.btrack::-webkit-scrollbar{display:none}
+.bcard{
+  flex:0 0 100%;min-width:0;scroll-snap-align:center;
+  background:var(--mint);border-radius:var(--radius);padding:18px 100px 18px 18px;
+  position:relative;overflow:hidden;min-height:150px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.bcard .tag{align-self:flex-start;display:inline-block;padding:4px 9px;border-radius:6px;background:var(--coral);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.01em}
+.bcard .btitle{display:block;margin:12px 0 0;font-size:21px;line-height:1.28;font-weight:800;color:var(--green);letter-spacing:-.03em;max-width:84%;white-space:pre-line}
+.bcard .bsub{display:block;margin:7px 0 0;font-size:12.5px;color:var(--muted);font-weight:500}
+.bcard .bart{position:absolute;right:-4px;bottom:-6px;width:108px;height:108px;opacity:.92;pointer-events:none;z-index:0}
+.bcard .tag,.bcard .btitle,.bcard .bsub{position:relative;z-index:1}
+.bcard .btitle{max-width:100%;font-size:19px;word-break:keep-all}
+.bdots{display:flex;gap:5px;justify-content:center;margin-top:12px}
+.bdots i{width:6px;height:6px;border-radius:50%;background:var(--mint-2);transition:.2s}
+.bdots i.on{width:16px;border-radius:3px;background:var(--green)}
+
+/* ---------- chips ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px 16px 2px;margin:0 -16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;height:34px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);
+  font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:5px;
+}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+
+/* ---------- section headings ---------- */
+.sec{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}
+.sec h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.025em}
+.sec .link{flex:0 0 auto}
+
+/* ---------- product cards ---------- */
+.strip{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
+.strip::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 146px;min-width:0}
+.pcard .pthumb{position:relative;aspect-ratio:1/1;border-radius:14px;background:var(--mint);display:grid;place-items:center;overflow:hidden}
+.pcard .pthumb svg{width:76%;height:76%}
+.pcard .pthumb .soldout{position:absolute;inset:0;background:rgba(247,246,242,.72);display:grid;place-items:center;font-size:11.5px;font-weight:700;color:var(--muted);border-radius:14px}
+.pname{margin-top:9px;font-size:13px;font-weight:600;line-height:1.35;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.prow{display:flex;align-items:center;gap:5px;margin-top:5px;flex-wrap:wrap}
+.pct{color:var(--coral);font-weight:800;font-size:12.5px}
+.pval{font-weight:800;font-size:14px;letter-spacing:-.02em}
+.punit{margin-top:2px;font-size:11.5px;color:var(--muted-2)}
+
+.list-prods{display:flex;flex-direction:column;gap:10px}
+.pitem{
+  display:flex;gap:12px;align-items:center;width:100%;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px;
+}
+.pitem .pthumb{width:78px;height:78px;flex:0 0 78px;border-radius:11px;background:var(--mint);display:grid;place-items:center;overflow:hidden}
+.pitem .pthumb svg{width:78%;height:78%}
+.pitem .meta{min-width:0;flex:1}
+.pcat{font-size:11.5px;font-weight:700;color:var(--green)}
+.pitem .pname{margin-top:2px;-webkit-line-clamp:1}
+.pitem .prow{margin-top:4px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.gcard{min-width:0;text-align:left}
+.gcard .pthumb{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;background:var(--mint);overflow:hidden;display:grid;place-items:center}
+.gcard .pthumb svg{width:78%;height:78%}
+.gcard .pname{margin-top:8px}
+.gcard .row{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-top:5px}
+.gcard .addbtn{
+  width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:1.4px solid var(--green);
+  color:var(--green);display:grid;place-items:center;background:var(--card);
+}
+.gcard .addbtn.has{background:var(--green);color:#fff;border-color:var(--green);font-size:11px;font-weight:800}
+
+/* ---------- event / notice ---------- */
+.ecard{border-radius:var(--radius-sm);padding:14px 16px;background:var(--card);border:1px solid var(--line)}
+.ecard + .ecard{margin-top:9px}
+.ecard.mint{background:var(--mint);border-color:transparent}
+.etag{font-size:11px;font-weight:800;color:var(--green);letter-spacing:.01em}
+.ecard h4{margin:6px 0 0;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.ecard span.date{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}
+
+/* ---------- buttons ---------- */
+@media (prefers-color-scheme:dark){
+  .btn.primary{background:#2C7C55}
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:50px;padding:0 18px;border-radius:13px;
+  font-size:15.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;
+  transition:transform .08s;
+}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--green);color:#fff}
+.btn.outline{background:transparent;border:1.5px solid var(--green);color:var(--green)}
+.btn.light{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.btn.dark{background:#121412;color:#fff}
+.btn.white{background:#fff;color:var(--green)}
+.btn.block{display:flex;width:100%}
+.btn.sm{height:40px;font-size:13.5px;border-radius:10px;padding:0 14px}
+.btn:disabled{opacity:.42}
+.link{color:var(--green);font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:2.5px}
+.plainlink{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--muted);padding:8px 2px}
+
+/* ---------- bottom nav ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav .inner{max-width:720px;margin:0 auto;height:var(--nav-h);display:grid;grid-template-columns:repeat(4,1fr)}
+.navbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--muted-2);position:relative;font-weight:500}
+.navbtn.on{color:var(--green);font-weight:700}
+.navbtn .badge{
+  position:absolute;top:7px;left:50%;margin-left:4px;min-width:16px;height:16px;padding:0 4px;
+  border-radius:8px;background:var(--coral);color:#fff;font-size:10px;font-weight:800;
+  display:grid;place-items:center;line-height:1;
+}
+
+/* ---------- fixed action bar ---------- */
+.fixbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.fixbar .inner{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.fixbar .btn{flex:1}
+
+/* ---------- cards & rows ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card + .card{margin-top:10px}
+.card h3{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cardhead h3{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.tiny{font-size:11.5px}
+
+/* ---------- forms ---------- */
+.field{margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.input{
+  width:100%;height:50px;border-radius:12px;background:var(--card);
+  border:1px solid var(--line);padding:0 14px;font-size:15px;outline:none;
+  letter-spacing:-.01em;appearance:none;
+}
+.input::placeholder{color:var(--muted-2)}
+.input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(27,94,58,.08)}
+textarea.input{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-height:1.5}
+.field2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--danger);font-size:12.5px;font-weight:600;margin-top:8px;min-height:0}
+.check{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--muted);line-height:1.5;cursor:pointer}
+.check input{appearance:none;width:19px;height:19px;flex:0 0 19px;border:1.5px solid var(--line);border-radius:6px;margin:0;position:relative;background:var(--card)}
+.check input:checked{background:var(--green);border-color:var(--green)}
+.check input:checked::after{content:'';position:absolute;left:5.5px;top:2.5px;width:5px;height:9px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(40deg)}
+
+/* ---------- segmented tabs ---------- */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--mint);border-radius:12px;padding:4px}
+.seg button{height:42px;border-radius:9px;font-size:14px;font-weight:700;color:var(--muted);text-align:center;padding:0 8px}
+.seg button.on{background:var(--card);color:var(--green);box-shadow:0 1px 3px rgba(0,0,0,.07)}
+
+/* ---------- social login ---------- */
+.social{
+  width:100%;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:14.5px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  letter-spacing:-.01em;
+}
+.social + .social{margin-top:9px}
+.social.apple{background:#121412;color:#fff;border-color:#121412}
+.social.soon{border-style:dashed;color:var(--muted-2);font-weight:600;background:transparent}
+.social .soonbadge{font-size:10.5px;font-weight:700;color:var(--muted-2);background:var(--mint);border-radius:5px;padding:2px 5px}
+.social .gicon{width:20px;height:20px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:12px;color:#4285F4}
+.divider{display:flex;align-items:center;gap:12px;margin:22px 0 18px;color:var(--muted-2);font-size:11.5px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--line)}
+
+/* ---------- product detail ---------- */
+.gallery{position:relative;background:var(--mint);overflow:hidden}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:1/1;max-height:60vh}
+.gtrack::-webkit-scrollbar{display:none}
+.gslide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:grid;place-items:center;position:relative}
+.gslide svg{width:66%;height:66%}
+.gslide.tint{background:var(--mint-2)}
+.gslide.cream{background:var(--cream)}
+.gslide .glabel{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:11.5px;color:var(--muted)}
+.dtop{position:absolute;top:calc(10px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:space-between;padding:0 14px;z-index:5}
+.gcount{position:absolute;right:14px;bottom:14px;background:rgba(23,30,25,.55);color:#fff;font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.dbody{padding:16px}
+.dbadges{display:flex;gap:6px;flex-wrap:wrap}
+.dbadge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:6px;background:var(--mint);color:var(--green)}
+.dbadge.promo{background:var(--coral-soft);color:var(--coral)}
+.dtitle{margin:10px 0 0;font-size:19.5px;font-weight:800;line-height:1.35;letter-spacing:-.03em;word-break:keep-all}
+.dprice{display:flex;align-items:baseline;gap:7px;margin-top:9px;flex-wrap:wrap}
+.dprice .pct{font-size:19px}
+.dprice .pval{font-size:23px;letter-spacing:-.03em}
+.dprice s{color:var(--muted-2);font-size:13.5px}
+.inforows{margin-top:16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card);overflow:hidden}
+.inforow{display:flex;gap:14px;padding:11px 14px;font-size:13px;border-top:1px solid var(--line)}
+.inforow:first-child{border-top:0}
+.inforow dt{width:70px;flex:0 0 70px;color:var(--muted);margin:0}
+.inforow dd{margin:0;font-weight:600;flex:1}
+.qtycard{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card)}
+.stepper{display:inline-flex;align-items:center;height:34px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.stepper button{width:32px;height:100%;display:grid;place-items:center;color:var(--muted)}
+.stepper button:disabled{opacity:.35}
+.stepper span{min-width:28px;text-align:center;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.sumBox{text-align:right}
+.sumBox small{display:block;font-size:11px;color:var(--muted)}
+.sumBox b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.dsec{margin-top:26px}
+.dsec h3{margin:0 0 10px;font-size:15px;font-weight:800}
+.ddesc{font-size:13.5px;line-height:1.65;color:var(--muted);white-space:pre-line}
+.dimageblock{margin-top:12px;border-radius:var(--radius-sm);background:var(--mint);aspect-ratio:4/3;display:grid;place-items:center;color:var(--muted-2);font-size:12px}
+.hcard{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.hcard.on{background:var(--coral);border-color:var(--coral);color:#fff}
+
+/* ---------- cart ---------- */
+.citem{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card);position:relative}
+.citem + .citem{margin-top:9px}
+.cthumb{width:70px;height:70px;flex:0 0 70px;border-radius:11px;background:var(--mint);display:grid;place-items:center;overflow:hidden}
+.cthumb svg{width:78%;height:78%}
+.cmeta{flex:1;min-width:0}
+.cmeta .nm{font-size:13.5px;font-weight:600;line-height:1.35;padding-right:18px;word-break:keep-all}
+.cmeta .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.cline{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.cremove{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--muted-2)}
+.addrline{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.55;color:var(--muted)}
+.addrline b{display:block;color:var(--ink);font-size:13.5px;font-weight:700}
+.radio{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:8px}
+.radio.on{border-color:var(--green);background:var(--mint);box-shadow:inset 0 0 0 1px var(--green)}
+.radio .dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--muted-2);flex:0 0 18px;display:grid;place-items:center}
+.radio.on .dot{border-color:var(--green)}
+.radio.on .dot::after{content:'';width:9px;height:9px;border-radius:50%;background:var(--green)}
+.radio .lab{font-size:13.5px;font-weight:600}
+.acctbox{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding:12px 13px;border-radius:11px;background:var(--cream)}
+.acctbox .bank{font-size:11.5px;color:var(--muted)}
+.acctbox .no{font-size:14px;font-weight:800;letter-spacing:.01em;margin-top:2px;font-variant-numeric:tabular-nums}
+.copybtn{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--green);flex:0 0 auto}
+.srow{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--muted);padding:5px 0}
+.srow .v{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.srow.total{border-top:1px solid var(--line);margin-top:8px;padding-top:13px;font-size:14.5px;color:var(--ink);font-weight:800}
+.srow.total .v{font-size:19px;font-weight:800;color:var(--green);letter-spacing:-.03em}
+.earn{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.earn b{color:var(--coral);font-weight:800}
+
+/* ---------- my page ---------- */
+.member{display:flex;align-items:center;gap:13px;margin-top:6px}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--green);flex:0 0 52px}
+.member .nm{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.member .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.mcard{border-radius:18px;background:var(--brand-grad);color:#fff;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;box-shadow:0 10px 22px rgba(18,59,38,.18);position:relative;overflow:hidden}
+.mcard::after{content:'';position:absolute;right:-40px;top:-60px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.05)}
+.mcard .lbl{display:block;font-size:11.5px;font-weight:600;opacity:.8}
+.mcard .num{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:3px;font-variant-numeric:tabular-nums}
+.mcard .num small{font-size:15px;font-weight:700;opacity:.9;margin-left:2px}
+.mcard .hint{display:block;margin-top:10px;font-size:11px;line-height:1.5;opacity:.78;max-width:180px;white-space:pre-line}
+.qrwrap{background:#fff;border-radius:12px;padding:6px;width:88px;height:88px;flex:0 0 88px;position:relative;z-index:1}
+.qrwrap svg{width:100%;height:100%}
+.menu{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.menu button,.menu a{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:16px;font-size:14px;font-weight:500;border-top:1px solid var(--line)}
+.menu > *:first-child{border-top:0}
+.menu .val{color:var(--muted);font-size:12.5px;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.menu .chev{color:var(--muted-2);flex:0 0 auto}
+.menu button:active{background:var(--mint)}
+
+/* ---------- orders / points / addresses ---------- */
+.ocard{border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;background:var(--card)}
+.ocard + .ocard{margin-top:10px}
+.ohead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ono{font-size:12.5px;font-weight:700;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.pill{font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:var(--mint);color:var(--green);white-space:nowrap}
+.pill.st-done{background:var(--mint-2);color:var(--muted)}
+.pill.delivering{background:var(--coral-soft);color:var(--coral)}
+.odate{font-size:11.5px;color:var(--muted);margin-top:5px}
+.oitems{font-size:12.5px;color:var(--ink);margin-top:9px;line-height:1.5;word-break:keep-all}
+.ofoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.ofoot b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.steps{display:flex;gap:4px}
+.steps i{width:16px;height:4px;border-radius:2px;background:var(--line)}
+.steps i.on{background:var(--green)}
+.tx{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid var(--line)}
+.tx:first-child{border-top:0}
+.tx .tp{width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:14px;font-weight:800;flex:0 0 30px}
+.tx .mid{flex:1;min-width:0}
+.tx .mid b{display:block;font-size:13px;font-weight:600}
+.tx .mid small{font-size:11.5px;color:var(--muted)}
+.tx .amt{font-size:13.5px;font-weight:800;color:var(--green);flex:0 0 auto}
+.tx.use .tp{background:var(--coral-soft);color:var(--coral)}
+.tx.use .amt{color:var(--coral)}
+.coupon{border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;background:var(--card);position:relative}
+.coupon + .coupon{margin-top:9px}
+.coupon.used{opacity:.55}
+.coupon .ttl{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.coupon .cond{font-size:12px;color:var(--muted);margin-top:4px}
+.coupon .meta{font-size:11px;color:var(--muted-2);margin-top:6px}
+.ccode{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--cream);font-size:12px;font-weight:700;letter-spacing:.02em}
+.addr-card{border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;background:var(--card)}
+.addr-card + .addr-card{margin-top:9px}
+.addr-card.sel{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.addr-card .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.addr-card .top b{font-size:14px;font-weight:800}
+.addr-card .line{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.addr-card .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.chipbtn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--muted);background:var(--card)}
+.chipbtn.on{background:var(--green);border-color:var(--green);color:#fff}
+
+/* ---------- empty state ---------- */
+.empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:44px 20px;text-align:center}
+.empty .art{width:88px;height:88px;color:var(--mint-2)}
+.empty b{font-size:14.5px;font-weight:700;color:var(--ink)}
+.empty span{font-size:12.5px;color:var(--muted);line-height:1.55;white-space:pre-line}
+.empty .btn{margin-top:8px}
+
+/* ---------- about ---------- */
+.abouthero{
+  background:var(--brand-grad);color:#fff;
+  padding:calc(12px + env(safe-area-inset-top)) 20px 26px;
+  border-radius:0 0 24px 24px;position:relative;overflow:hidden;
+}
+.abouthero::after{content:'';position:absolute;right:-50px;top:-70px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.05)}
+.abouthero .kick{font-size:11.5px;font-weight:600;opacity:.8;margin-top:18px}
+.abouthero h1{margin:6px 0 0;font-size:25px;line-height:1.3;font-weight:800;letter-spacing:-.03em;white-space:pre-line}
+.abouthero .pillimg{position:absolute;right:20px;bottom:18px;font-size:10.5px;opacity:.55}
+.featcard{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.featcard + .featcard{margin-top:9px}
+.featcard .ic{width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;flex:0 0 40px}
+.featcard b{font-size:14.5px;font-weight:800;display:block}
+.featcard p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.mapcard{background:var(--mint);border-radius:var(--radius);aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;position:relative}
+.mapcard svg{width:100%;height:100%}
+.storecard{border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;background:var(--card)}
+.storecard + .storecard{margin-top:9px}
+.storecard b{font-size:13.5px;font-weight:800}
+.storecard p{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+
+/* ---------- order done ---------- */
+.done{display:flex;flex-direction:column;align-items:center;text-align:center;padding:52px 22px 30px}
+.done .circ{width:74px;height:74px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center}
+.done h1{margin:18px 0 0;font-size:21px;font-weight:800;letter-spacing:-.03em}
+.done p{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.55;max-width:280px}
+.done .no{margin-top:20px;padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);width:100%;max-width:340px}
+.done .no small{font-size:11px;color:var(--muted);display:block}
+.done .no b{font-size:16px;font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.done .amt{font-size:24px;font-weight:800;margin-top:14px;letter-spacing:-.03em;color:var(--green)}
+.done .btns{display:flex;gap:8px;width:100%;max-width:340px;margin-top:22px}
+.done .btns .btn{flex:1}
+
+/* ---------- welcome ---------- */
+.welcome{
+  min-height:100vh;min-height:100dvh;background:var(--brand-grad);color:#fff;
+  display:flex;flex-direction:column;position:relative;overflow-x:hidden;overflow-y:auto;
+  padding:calc(20px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+  max-width:720px;margin:0 auto;
+}
+.welcome::before{content:'';position:absolute;right:-90px;top:-40px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.045)}
+.welcome::after{content:'';position:absolute;left:-120px;top:38%;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.035)}
+.wlangs{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.wlang{height:32px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.38);color:#fff;font-size:12.5px;font-weight:600}
+.wlang.on{background:#fff;color:var(--green-deep);border-color:#fff;font-weight:700}
+.wmid{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;padding:20px 0}
+.wmark{width:66px;height:66px;border-radius:50%;background:#fff;color:var(--green-deep);display:grid;place-items:center;margin-bottom:24px}
+.wbrand{font-family:Jua,Pretendard,sans-serif;font-size:36px;line-height:1.05;letter-spacing:-.01em}
+.wsub{font-size:14.5px;opacity:.92;margin-top:8px;font-weight:500}
+.wtag{font-size:16px;line-height:1.6;font-weight:600;margin-top:22px;white-space:pre-line;opacity:.96}
+.wfeats{display:flex;flex-direction:column;gap:15px;margin-top:26px}
+.wfeat{display:flex;align-items:center;gap:12px;font-size:13.5px;opacity:.94}
+.wfeat .ic{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.13);display:grid;place-items:center;flex:0 0 34px}
+.wbtns{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;z-index:1}
+.wbtns .btn{width:100%;height:54px;font-size:16px;background:#fff;color:var(--green-deep)}
+.wbrowse{font-size:13px;text-decoration:underline;text-underline-offset:3px;opacity:.92;padding:4px}
+
+/* ---------- login ---------- */
+.login{padding:0 22px calc(30px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+.login .top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 0 0;margin:0 -6px}
+.login h1{margin:20px 0 0;font-size:27px;line-height:1.28;font-weight:800;letter-spacing:-.035em;white-space:pre-line}
+.login .sub{margin:9px 0 0;font-size:12.5px;color:var(--muted)}
+.login .seg{margin-top:22px}
+.login .socials{margin-top:18px}
+.login .form{margin-top:6px}
+.login .foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-size:12.5px;color:var(--muted)}
+.login .foot .link{color:var(--green)}
+.demo-note{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--mint);font-size:11.5px;color:var(--muted);line-height:1.5}
+
+/* ---------- toast / sheet ---------- */
+#toast{
+  position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,8px);
+  background:rgba(18,26,20,.94);color:#fff;font-size:13px;font-weight:500;
+  padding:11px 17px;border-radius:999px;z-index:95;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;max-width:calc(100% - 40px);text-align:center;line-height:1.4;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{position:fixed;inset:0;background:rgba(14,24,17,.44);z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.overlay.center{align-items:center;padding:20px}
+.sheet{
+  width:100%;max-width:520px;background:var(--card);border-radius:22px 22px 0 0;
+  padding:6px 18px calc(20px + env(safe-area-inset-bottom));
+  max-height:88vh;overflow:auto;animation:up .22s ease;
+}
+.sheet.mid{border-radius:18px;padding:20px;animation:pop .18s ease;max-width:400px}
+@keyframes up{from{transform:translateY(16px);opacity:.5}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+.sheet .grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 14px}
+.sheet h2{margin:0 0 4px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.sheet .shsub{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+.sheet .actions{display:flex;gap:8px;margin-top:16px}
+.sheet .actions .btn{flex:1}
+.opt{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 12px;border-radius:11px;font-size:14.5px;font-weight:500}
+.opt + .opt{margin-top:2px}
+.opt.on{background:var(--mint);color:var(--green);font-weight:700}
+.opt .tick{color:var(--green)}
+
+/* ---------- search categories / popular / sorter ---------- */
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ctile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:88px;border-radius:12px;background:var(--mint);color:var(--green);font-size:12.5px;font-weight:600;border:1px solid transparent;letter-spacing:-.01em}
+.ctile.viewall{background:var(--card);border-color:var(--line);color:var(--ink)}
+.ctile:active{transform:scale(.98)}
+.poplist{display:flex;flex-direction:column}
+.poprow{display:flex;align-items:center;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink);width:100%}
+.poprow .rank{color:var(--green);font-weight:800;width:14px;text-align:center;font-size:12.5px;flex:0 0 14px}
+.poprow:last-child{border-bottom:0}
+.countrow{display:flex;align-items:center;justify-content:space-between;padding:14px 0 12px;font-size:12.5px;color:var(--muted)}
+.sorter{position:relative;display:inline-flex;align-items:center;gap:3px;font-size:12.5px;color:var(--muted);padding:4px 2px}
+.sorter select{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;appearance:none}
+.empty .art svg{width:100%;height:100%}
+.bcard .btitle{white-space:pre-line}
+.gallery{position:relative}
+.dimageblock svg{width:46%;height:46%}
+.mapcard svg{width:100%;height:100%}
+
+/* ---------- wide layouts ---------- */
+@media (min-width:760px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}
+  .list-prods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .btrack{gap:14px}
+  .bcard{flex:0 0 calc(50% - 7px);min-height:176px}
+  .bcard h3{font-size:23px}
+  .pcard{flex:0 0 176px}
+  .welcome{padding-left:56px;padding-right:56px}
+  .wbrand{font-size:44px}
+  .login{padding-left:56px;padding-right:56px}
+  .detailwrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:start;gap:0;max-width:1000px;margin:0 auto}
+  .gallery{border-radius:0 0 20px 0}
+  .gtrack{aspect-ratio:1/1;max-height:none}
+  .dbody{padding:22px 26px 100px}
+  .fixbar .inner{max-width:1000px}
+  .mygrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+  .mygrid > div > .card:first-child,.mygrid > div > .menu:first-child{margin-top:0}
+  .cartgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+  .cartgrid .col2{position:sticky;top:74px}
+  .mygrid .card,.mygrid .menu{margin-top:0}
+  .mygrid .stack > * + *{margin-top:12px}
+  .hdr{padding-left:20px;padding-right:20px}
+  .pad{padding-left:20px;padding-right:20px}
+  .chips{margin:0 -20px;padding-left:20px;padding-right:20px}
+  .strip{margin:0 -20px;padding-left:20px;padding-right:20px}
+  .abouthero{padding-left:56px;padding-right:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="nav"></div>
+<div id="modalRoot"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* ============================================================
+   Vina Fresh — customer mall (single page, no external requests)
+   ============================================================ */
+
+/* ---------- storage ---------- */
+const ls = window.localStorage, ss = window.sessionStorage;
+function get(k){ try{ return ls.getItem(k); }catch(e){ return null; } }
+function set(k,v){ try{ ls.setItem(k, String(v)); }catch(e){} }
+function del(k){ try{ ls.removeItem(k); }catch(e){} }
+function sget(k){ try{ return ss.getItem(k); }catch(e){ return null; } }
+function sset(k,v){ try{ ss.setItem(k, String(v)); }catch(e){} }
+function sdel(k){ try{ ss.removeItem(k); }catch(e){} }
+function keysWith(prefix){
+  const out=[];
+  try{ for(let i=0;i<ls.length;i++){ const k=ls.key(i); if(k && k.indexOf(prefix)===0) out.push(k); } }catch(e){}
+  return out;
+}
+function parse(s){ try{ return JSON.parse(s); }catch(e){ return null; } }
+
+/* ---------- text helpers ---------- */
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad2 = n => String(n).padStart(2,'0');
+function t(key, vars){
+  let s = (TEXT[S.lang] && TEXT[S.lang][key]);
+  if(s==null) s = TEXT.ko[key];
+  if(s==null) s = key;
+  if(vars) for(const a in vars) s = String(s).split('{'+a+'}').join(vars[a]);
+  return s;
+}
+function L(obj){ if(!obj) return ''; if(typeof obj === 'string') return obj; return obj[S.lang] != null ? obj[S.lang] : (obj.ko != null ? obj.ko : (obj.en || '')); }
+function num3(n){ return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function money(n){ return '₫ ' + num3(n); }
+function ptsText(n){ return (n>0?'+':'') + num3(n) + ' P'; }
+function pctOff(p){ if(!p || !p.orig || p.orig <= p.price) return 0; return Math.round((1 - p.price/p.orig) * 100); }
+function fmtDate(iso){ const d=new Date(iso); if(isNaN(d)) return ''; return d.getFullYear()+'.'+pad2(d.getMonth()+1)+'.'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes()); }
+function fmtShort(iso){ const d=new Date(iso); if(isNaN(d)) return ''; return pad2(d.getMonth()+1)+'.'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes()); }
+function fmtDay(iso){ const d=new Date(iso); if(isNaN(d)) return ''; return d.getFullYear()+'.'+pad2(d.getMonth()+1)+'.'+pad2(d.getDate()); }
+function ico(name, size, cls){
+  const s = size || 20;
+  return '<svg class="'+(cls||'')+'" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||'')+'</svg>';
+}
+function leaf(size){
+  const s = size||24;
+  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8.5 5.6-14 15-14 0 9.3-5.6 14-15 14z" fill="currentColor" fill-opacity=".16"/><path d="M5 19c4.2-7 9.4-10.4 13.4-11.4"/></svg>';
+}
+
+/* ---------- language dictionary ---------- */
+const LANGS = [
+  ['ko','한국어'],
+  ['vi','Tiếng Việt'],
+  ['en','English'],
+  ['ja','日本語'],
+  ['zh','中文']
+];
+
+const TEXT = {
+  ko:{
+    navHome:'홈', navSearch:'검색', navCart:'장바구니', navMy:'마이',
+    back:'뒤로', close:'닫기', cancel:'취소', save:'저장', del:'삭제', edit:'수정', add:'추가',
+    more:'더보기', all:'전체', copy:'복사', copied:'복사했어요', guest:'게스트',
+    login:'로그인', logout:'로그아웃', settings:'설정', confirm:'확인',
+    welcomeSub:'비나 후레시 장보기 몰',
+    welcomeTag:'신선함 그대로,\n콜드체인으로 문 앞까지.',
+    feat1:'신선한 상품', feat2:'콜드체인 배송', feat3:'가까운 매장 정보',
+    start:'시작하기', browse:'로그인 없이 둘러보기',
+    lTitle:'반가워요,\nVina Fresh입니다', lSub:'로그인하고 포인트를 적립해 보세요.',
+    tabLogin:'로그인', tabSignup:'회원가입',
+    google:'Google로 계속하기', apple:'Apple로 계속하기', kakao:'카카오톡', zalo:'Zalo', soon:'준비 중',
+    orEmail:'또는 이메일 · 전화번호',
+    idLabel:'아이디', idPh:'이메일 또는 전화번호',
+    pwLabel:'비밀번호', pwPh:'비밀번호 입력',
+    loginBtn:'로그인', forgot:'비밀번호 찾기',
+    signupName:'이름', signupNamePh:'이름을 입력해 주세요', signupBtn:'회원가입',
+    agree:'이용약관 및 개인정보 처리방침에 동의합니다',
+    demoHint:'데모 화면이에요. 아무 값이나 넣고 로그인하면 기본 회원 「덩어리」로 시작해요.',
+    loginOk:'로그인했어요. 반가워요, {name}님!',
+    needId:'아이디를 입력해 주세요', needPw:'비밀번호를 입력해 주세요',
+    forgotMsg:'비밀번호 재설정은 준비 중이에요. 매장(031-000-1024)으로 문의해 주세요.',
+    socialSoon:'지금은 준비 중인 로그인 방식이에요.',
+    signupOk:'회원가입 완료! 덩어리 회원으로 시작해요.',
+    guestStart:'로그인 없이 둘러보는 중이에요',
+    searchPh:'찾는 상품을 검색해 보세요',
+    promoTag:'이번 주 프로모션', promoTitle:'주요 프로모션 상품', mainTitle:'대표 상품',
+    eventsTitle:'이벤트 · 공지', eventTag:'이벤트', noticeTag:'공지',
+    cat_all:'전체', cat_veg:'채소', cat_fruit:'과일', cat_meat:'육류', cat_seafood:'수산물', cat_processed:'가공식품',
+    b1t:'제철 채소 · 과일 특가', b1s:'최대 30% 할인 · 오늘 수확분 입고',
+    b2t:'₫300,000 이상\n무료배송', b2s:'신선함 그대로 문 앞까지',
+    b3t:'첫 주문 10% 쿠폰', b3s:'회원가입 후 쿠폰함에서 확인하세요',
+    recent:'최근 검색어', clearAll:'전체 삭제', findCat:'카테고리로 찾기', viewAll:'전체 보기',
+    popular:'인기 검색어', noRecent:'최근 검색어가 없어요',
+    countN:'상품 {n}개', sortPopular:'인기순', sortLow:'낮은 가격순', sortHigh:'높은 가격순', sortNew:'신상품순',
+    noResult:'검색 결과가 없어요', noResultSub:'다른 검색어나 카테고리를 골라 보세요',
+    soldOut:'품절', addCart:'장바구니 담기', added:'장바구니에 담았어요',
+    coldBadge:'콜드체인 배송', promoBadge:'프로모션',
+    infoDelivery:'배송', infoPay:'결제', infoKeep:'보관방법', infoOrigin:'원산지',
+    deliveryVal:'콜드체인 배송', payVal:'현금결제 (COD)',
+    qtyLbl:'수량', sumLbl:'합계', detailInfo:'상품 상세정보',
+    wish:'찜', cartBtn:'장바구니', buyNow:'바로 주문',
+    detailNote:'산지에서 손질해 콜드체인으로 배송합니다. 받은 뒤 바로 냉장 보관해 주세요.',
+    cartTitle:'장바구니', cartEmpty:'장바구니가 비어 있어요', cartEmptySub:'신선한 재료를 골라 담아 보세요', goShop:'장보러 가기',
+    addrTitle:'배송지', change:'변경', payTitle:'결제 방식',
+    payCod:'현금결제 (배송 시 지불, COD)', payCodSub:'배송 기사님께 현금으로 결제해요',
+    payTransfer:'계좌이체',
+    itemAmount:'상품 금액', shipFee:'배송비', totalPay:'총 결제 금액', earnPoint:'예상 적립 포인트',
+    orderBtn:'주문하기', freeShipNote:'₫300,000 이상 무료배송', freeShip:'무료',
+    needAddr:'배송지를 먼저 등록해 주세요', removed:'장바구니에서 뺐어요',
+    myTitle:'마이', pointsLbl:'보유 포인트', cardHint:'매장에서 QR을 보여주면\n포인트가 적립돼요.',
+    menuOrders:'주문내역 · 주문 관리', menuAddr:'배송지 관리', menuPoints:'포인트 · 쿠폰',
+    menuInq:'문의 내역', menuAbout:'비나 후레시 소개', menuLang:'언어 설정',
+    guestCta:'로그인하고 멤버십 혜택을 받아 보세요', guestCtaSub:'로그인하면 포인트 적립과 내 QR을 쓸 수 있어요',
+    memberNo:'회원번호',
+    ordersTitle:'주문내역 · 주문 관리', noOrders:'아직 주문 내역이 없어요',
+    st_received:'주문접수', st_preparing:'상품준비', st_delivering:'배송중', st_done:'배송완료',
+    itemsN:'상품 {n}개',
+    addrPageTitle:'배송지 관리', addAddr:'배송지 추가', defaultBadge:'기본 배송지',
+    addrName:'받는 분', addrPhone:'연락처', addrAddr:'주소', addrDetail:'상세 주소 (선택)',
+    addrPh:'도로명 주소를 입력해 주세요', detailPh:'동 · 호수',
+    setDefault:'기본 배송지로 설정', selectAddr:'이 배송지로 주문', noAddr:'등록된 배송지가 없어요',
+    editAddr:'수정', delAddr:'삭제', newAddr:'새 배송지', delConfirm:'이 배송지를 삭제할까요?',
+    saveAddr:'저장', savedAddr:'배송지를 저장했어요', needName:'받는 분 성함을 입력해 주세요', needPhone:'연락처를 입력해 주세요', needAddrInput:'주소를 입력해 주세요',
+    pointsTitle:'포인트 · 쿠폰', balance:'보유 포인트', history:'적립 · 사용 내역', noHistory:'아직 포인트 내역이 없어요',
+    couponTitle:'쿠폰함', noCoupons:'보유한 쿠폰이 없어요', used:'사용 완료', validTo:'{d}까지',
+    codeCopied:'쿠폰 코드를 복사했어요', availableN:'사용 가능 {n}장',
+    inqTitle:'문의 내역', newInq:'문의하기', typeBulk:'대량주문 문의', typeBoss:'사장님 코너',
+    inqPh:'문의 내용을 입력해 주세요 (예: 30인분 케이터링 견적)',
+    inqSubmit:'문의 접수', inqSent:'문의가 접수되었어요. 곧 연락드릴게요!', noInq:'아직 문의 내역이 없어요',
+    statusOpen:'접수', statusDone:'답변완료', contactLbl:'연락처', bodyLbl:'문의 내용',
+    needBody:'문의 내용을 입력해 주세요', inqTypeLbl:'문의 종류',
+    aboutKicker:'비나 후레시 소개', aboutTitle:'신선함을 지키는\n우리의 방식',
+    intro:'비나 후레시는 신선함을 가장 중요하게 생각합니다. 산지에서 손질한 상품을 콜드체인으로 관리하고, 매장 진열부터 배송까지 온도를 지켜 문 앞까지 전해 드려요. 매일 아침 들어온 상품만 판매합니다.',
+    freshT:'신선도', freshB:'입고부터 판매까지 온도와 시간을 기록하고, 당일 손질한 상품만 진열합니다.',
+    coldT:'콜드체인 배송', coldB:'냉장·냉동 전용 차량과 보냉 포장으로 집 앞까지 신선함을 유지합니다.',
+    storeTitle:'매장 정보', store1:'매장 1', store2:'매장 2', hours:'영업시간', tel:'전화',
+    askBtn:'주문 문의하기',
+    langTitle:'언어 설정', showWelcome:'웰컴 화면 다시 보기', logoutConfirm:'로그아웃할까요?',
+    yes:'확인', no:'취소',
+    doneTitle:'주문이 접수되었어요!', doneSub:'매장에서 확인 후 상품을 정성껏 준비합니다',
+    doneNo:'주문번호', viewOrders:'주문내역 보기', keepShop:'쇼핑 계속하기',
+    transferNote:'이체 시 입금자명에 주문번호 뒤 3자리를 남겨 주세요',
+    pointEarnMemo:'구매 적립', pointUseMemo:'결제 사용',
+    welcomeAgain:'처음 화면으로 돌아왔어요'
+  },
+  vi:{
+    navHome:'Trang chủ', navSearch:'Tìm kiếm', navCart:'Giỏ hàng', navMy:'Của tôi',
+    back:'Quay lại', close:'Đóng', cancel:'Hủy', save:'Lưu', del:'Xóa', edit:'Sửa', add:'Thêm',
+    more:'Xem thêm', all:'Tất cả', copy:'Chép', copied:'Đã chép', guest:'Khách',
+    login:'Đăng nhập', logout:'Đăng xuất', settings:'Cài đặt', confirm:'Đồng ý',
+    welcomeSub:'Cửa hàng thực phẩm Vina Fresh',
+    welcomeTag:'Tươi ngon nguyên vẹn,\ngiao tận cửa bằng chuỗi lạnh.',
+    feat1:'Sản phẩm tươi mỗi ngày', feat2:'Giao hàng chuỗi lạnh', feat3:'Cửa hàng gần bạn',
+    start:'Bắt đầu', browse:'Xem trước không cần đăng nhập',
+    lTitle:'Rất vui gặp bạn,\nVina Fresh đây', lSub:'Đăng nhập để tích điểm khi mua sắm.',
+    tabLogin:'Đăng nhập', tabSignup:'Đăng ký',
+    google:'Tiếp tục với Google', apple:'Tiếp tục với Apple', kakao:'KakaoTalk', zalo:'Zalo', soon:'Sắp có',
+    orEmail:'hoặc email · số điện thoại',
+    idLabel:'Tài khoản', idPh:'Email hoặc số điện thoại',
+    pwLabel:'Mật khẩu', pwPh:'Nhập mật khẩu',
+    loginBtn:'Đăng nhập', forgot:'Quên mật khẩu',
+    signupName:'Họ tên', signupNamePh:'Nhập họ tên', signupBtn:'Đăng ký',
+    agree:'Tôi đồng ý với điều khoản sử dụng và chính sách bảo mật.',
+    demoHint:'Đây là màn hình demo. Nhập bất kỳ thông tin để đăng nhập với hội viên mặc định 「Deongeori」.',
+    loginOk:'Đã đăng nhập. Chào {name}!',
+    needId:'Vui lòng nhập tài khoản', needPw:'Vui lòng nhập mật khẩu',
+    forgotMsg:'Chức năng đặt lại mật khẩu đang chuẩn bị. Vui lòng liên hệ cửa hàng (031-000-1024).',
+    socialSoon:'Cách đăng nhập này đang được chuẩn bị.',
+    signupOk:'Đăng ký xong! Bắt đầu với hội viên Deongeori.',
+    guestStart:'Đang xem với tư cách khách',
+    searchPh:'Tìm sản phẩm bạn cần',
+    promoTag:'Ưu đãi tuần này', promoTitle:'Sản phẩm khuyến mãi', mainTitle:'Sản phẩm tiêu biểu',
+    eventsTitle:'Sự kiện · Thông báo', eventTag:'Sự kiện', noticeTag:'Thông báo',
+    cat_all:'Tất cả', cat_veg:'Rau củ', cat_fruit:'Trái cây', cat_meat:'Thịt', cat_seafood:'Thủy hải sản', cat_processed:'Thực phẩm chế biến',
+    b1t:'Rau củ trái cây theo mùa', b1s:'Giảm đến 30% · hàng mới trong ngày',
+    b2t:'Miễn phí giao hàng\ntừ ₫300,000', b2s:'Tươi ngon đến tận cửa nhà',
+    b3t:'Coupon 10% đơn đầu tiên', b3s:'Đăng ký là nhận ngay trong mục coupon',
+    recent:'Tìm kiếm gần đây', clearAll:'Xóa tất cả', findCat:'Tìm theo danh mục', viewAll:'Xem tất cả',
+    popular:'Tìm kiếm phổ biến', noRecent:'Chưa có tìm kiếm gần đây',
+    countN:'{n} sản phẩm', sortPopular:'Phổ biến', sortLow:'Giá thấp', sortHigh:'Giá cao', sortNew:'Mới nhất',
+    noResult:'Không tìm thấy sản phẩm', noResultSub:'Thử từ khóa hoặc danh mục khác nhé',
+    soldOut:'Hết hàng', addCart:'Thêm vào giỏ', added:'Đã thêm vào giỏ hàng',
+    coldBadge:'Giao chuỗi lạnh', promoBadge:'Khuyến mãi',
+    infoDelivery:'Giao hàng', infoPay:'Thanh toán', infoKeep:'Bảo quản', infoOrigin:'Xuất xứ',
+    deliveryVal:'Giao hàng chuỗi lạnh', payVal:'Tiền mặt (COD)',
+    qtyLbl:'Số lượng', sumLbl:'Tạm tính', detailInfo:'Thông tin sản phẩm',
+    wish:'Yêu thích', cartBtn:'Giỏ hàng', buyNow:'Mua ngay',
+    detailNote:'Sơ chế tại nguồn và giao bằng chuỗi lạnh. Vui lòng bảo quản lạnh ngay khi nhận.',
+    cartTitle:'Giỏ hàng', cartEmpty:'Giỏ hàng đang trống', cartEmptySub:'Chọn nguyên liệu tươi ngon nhé', goShop:'Đi chợ ngay',
+    addrTitle:'Địa chỉ giao hàng', change:'Đổi', payTitle:'Phương thức thanh toán',
+    payCod:'Tiền mặt khi nhận (COD)', payCodSub:'Thanh toán tiền mặt cho nhân viên giao hàng',
+    payTransfer:'Chuyển khoản',
+    itemAmount:'Tiền hàng', shipFee:'Phí giao hàng', totalPay:'Tổng thanh toán', earnPoint:'Điểm dự kiến',
+    orderBtn:'Đặt hàng', freeShipNote:'Miễn phí giao từ ₫300,000', freeShip:'Miễn phí',
+    needAddr:'Vui lòng thêm địa chỉ giao hàng', removed:'Đã xóa khỏi giỏ',
+    myTitle:'Của tôi', pointsLbl:'Điểm hiện có', cardHint:'Đưa QR cho nhân viên tại cửa hàng\nđể tích điểm.',
+    menuOrders:'Đơn hàng · Quản lý đơn', menuAddr:'Quản lý địa chỉ', menuPoints:'Điểm · Coupon',
+    menuInq:'Lịch sử liên hệ', menuAbout:'Giới thiệu Vina Fresh', menuLang:'Ngôn ngữ',
+    guestCta:'Đăng nhập để nhận ưu đãi hội viên', guestCtaSub:'Đăng nhập để tích điểm và dùng QR hội viên',
+    memberNo:'Mã hội viên',
+    ordersTitle:'Đơn hàng · Quản lý đơn', noOrders:'Chưa có đơn hàng nào',
+    st_received:'Đã nhận đơn', st_preparing:'Đang chuẩn bị', st_delivering:'Đang giao', st_done:'Đã giao',
+    itemsN:'{n} sản phẩm',
+    addrPageTitle:'Quản lý địa chỉ', addAddr:'Thêm địa chỉ', defaultBadge:'Mặc định',
+    addrName:'Người nhận', addrPhone:'Số điện thoại', addrAddr:'Địa chỉ', addrDetail:'Địa chỉ chi tiết (tùy chọn)',
+    addrPh:'Số nhà, đường, phường/quận', detailPh:'Tòa nhà, số phòng',
+    setDefault:'Đặt làm mặc định', selectAddr:'Giao đến địa chỉ này', noAddr:'Chưa có địa chỉ nào',
+    editAddr:'Sửa', delAddr:'Xóa', newAddr:'Địa chỉ mới', delConfirm:'Xóa địa chỉ này?',
+    saveAddr:'Lưu', savedAddr:'Đã lưu địa chỉ', needName:'Vui lòng nhập tên người nhận', needPhone:'Vui lòng nhập số điện thoại', needAddrInput:'Vui lòng nhập địa chỉ',
+    pointsTitle:'Điểm · Coupon', balance:'Điểm hiện có', history:'Lịch sử tích · dùng', noHistory:'Chưa có lịch sử điểm',
+    couponTitle:'Coupon của tôi', noCoupons:'Chưa có coupon', used:'Đã dùng', validTo:'HSD {d}',
+    codeCopied:'Đã chép mã coupon', availableN:'{n} coupon khả dụng',
+    inqTitle:'Lịch sử liên hệ', newInq:'Gửi liên hệ', typeBulk:'Đặt số lượng lớn', typeBoss:'Góc chủ quán',
+    inqPh:'Nhập nội dung (VD: báo giá tiệc 30 người)',
+    inqSubmit:'Gửi', inqSent:'Đã nhận câu hỏi. Chúng tôi sẽ liên hệ sớm!', noInq:'Chưa có liên hệ nào',
+    statusOpen:'Đã nhận', statusDone:'Đã trả lời', contactLbl:'Liên hệ', bodyLbl:'Nội dung',
+    needBody:'Vui lòng nhập nội dung', inqTypeLbl:'Loại liên hệ',
+    aboutKicker:'Giới thiệu Vina Fresh', aboutTitle:'Cách chúng tôi\ngiữ trọn vị tươi',
+    intro:'Vina Fresh đặt sự tươi ngon lên hàng đầu. Hàng được sơ chế tại nguồn, quản lý theo chuỗi lạnh và giữ đúng nhiệt độ từ cửa hàng đến tận cửa nhà bạn. Mỗi ngày chúng tôi chỉ bán hàng nhập trong sáng.',
+    freshT:'Độ tươi', freshB:'Ghi lại nhiệt độ và thời gian từ lúc nhập đến lúc bán, chỉ trưng bày hàng sơ chế trong ngày.',
+    coldT:'Giao hàng chuỗi lạnh', coldB:'Xe chuyên dụng và bao bì giữ lạnh giúp giữ trọn độ tươi đến tận nhà.',
+    storeTitle:'Thông tin cửa hàng', store1:'Cửa hàng 1', store2:'Cửa hàng 2', hours:'Giờ mở cửa', tel:'Điện thoại',
+    askBtn:'Liên hệ đặt hàng',
+    langTitle:'Ngôn ngữ', showWelcome:'Xem lại màn hình chào', logoutConfirm:'Đăng xuất?',
+    yes:'Đồng ý', no:'Hủy',
+    doneTitle:'Đã nhận đơn hàng!', doneSub:'Cửa hàng sẽ kiểm tra và chuẩn bị chu đáo',
+    doneNo:'Mã đơn', viewOrders:'Xem đơn hàng', keepShop:'Tiếp tục mua sắm',
+    transferNote:'Khi chuyển khoản, ghi 3 số cuối mã đơn vào nội dung.',
+    pointEarnMemo:'Tích điểm mua hàng', pointUseMemo:'Dùng điểm thanh toán',
+    welcomeAgain:'Đã quay lại màn hình đầu'
+  },
+  en:{
+    navHome:'Home', navSearch:'Search', navCart:'Cart', navMy:'My',
+    back:'Back', close:'Close', cancel:'Cancel', save:'Save', del:'Delete', edit:'Edit', add:'Add',
+    more:'See all', all:'All', copy:'Copy', copied:'Copied', guest:'Guest',
+    login:'Log in', logout:'Log out', settings:'Settings', confirm:'OK',
+    welcomeSub:'Vina Fresh grocery mall',
+    welcomeTag:'Fresh as it is,\ndelivered to your door in the cold chain.',
+    feat1:'Fresh products', feat2:'Cold-chain delivery', feat3:'Stores near you',
+    start:'Get started', browse:'Browse without signing in',
+    lTitle:'Nice to meet you,\nthis is Vina Fresh', lSub:'Sign in and start collecting points.',
+    tabLogin:'Log in', tabSignup:'Sign up',
+    google:'Continue with Google', apple:'Continue with Apple', kakao:'KakaoTalk', zalo:'Zalo', soon:'Soon',
+    orEmail:'or email · phone number',
+    idLabel:'ID', idPh:'Email or phone number',
+    pwLabel:'Password', pwPh:'Enter your password',
+    loginBtn:'Log in', forgot:'Forgot password',
+    signupName:'Name', signupNamePh:'Enter your name', signupBtn:'Sign up',
+    agree:'I agree to the Terms of Service and Privacy Policy.',
+    demoHint:'This is a demo. Enter any details to sign in as the default member “Deongeori”.',
+    loginOk:'Signed in. Welcome, {name}!',
+    needId:'Please enter your ID', needPw:'Please enter your password',
+    forgotMsg:'Password reset is being prepared. Please contact the store (031-000-1024).',
+    socialSoon:'This sign-in is coming soon.',
+    signupOk:'Signed up! Starting as member Deongeori.',
+    guestStart:'Browsing as a guest',
+    searchPh:'Search for products',
+    promoTag:'This week', promoTitle:'Featured promotions', mainTitle:'Signature picks',
+    eventsTitle:'Events · Notices', eventTag:'Event', noticeTag:'Notice',
+    cat_all:'All', cat_veg:'Vegetables', cat_fruit:'Fruit', cat_meat:'Meat', cat_seafood:'Seafood', cat_processed:'Processed',
+    b1t:'Seasonal greens & fruit', b1s:'Up to 30% off · picked today',
+    b2t:'Free delivery\nover ₫300,000', b2s:'Freshness all the way to your door',
+    b3t:'10% off your first order', b3s:'Find the coupon in your coupon box after signing up',
+    recent:'Recent searches', clearAll:'Clear all', findCat:'Browse by category', viewAll:'View all',
+    popular:'Popular searches', noRecent:'No recent searches',
+    countN:'{n} items', sortPopular:'Popular', sortLow:'Price: low', sortHigh:'Price: high', sortNew:'Newest',
+    noResult:'No results found', noResultSub:'Try another keyword or category',
+    soldOut:'Sold out', addCart:'Add to cart', added:'Added to your cart',
+    coldBadge:'Cold-chain delivery', promoBadge:'Promotion',
+    infoDelivery:'Delivery', infoPay:'Payment', infoKeep:'Storage', infoOrigin:'Origin',
+    deliveryVal:'Cold-chain delivery', payVal:'Cash on delivery (COD)',
+    qtyLbl:'Quantity', sumLbl:'Total', detailInfo:'Product details',
+    wish:'Save', cartBtn:'Cart', buyNow:'Buy now',
+    detailNote:'Prepared at the source and shipped in the cold chain. Please refrigerate right after delivery.',
+    cartTitle:'Cart', cartEmpty:'Your cart is empty', cartEmptySub:'Pick some fresh ingredients', goShop:'Start shopping',
+    addrTitle:'Delivery address', change:'Change', payTitle:'Payment method',
+    payCod:'Cash on delivery (COD)', payCodSub:'Pay the delivery driver in cash',
+    payTransfer:'Bank transfer',
+    itemAmount:'Items', shipFee:'Delivery', totalPay:'Total', earnPoint:'Points to earn',
+    orderBtn:'Place order', freeShipNote:'Free delivery over ₫300,000', freeShip:'Free',
+    needAddr:'Please add a delivery address first', removed:'Removed from cart',
+    myTitle:'My', pointsLbl:'My points', cardHint:'Show this QR in store\nto collect points.',
+    menuOrders:'Orders · Order care', menuAddr:'Delivery addresses', menuPoints:'Points · Coupons',
+    menuInq:'My inquiries', menuAbout:'About Vina Fresh', menuLang:'Language',
+    guestCta:'Sign in for membership benefits', guestCtaSub:'Sign in to collect points and use your member QR',
+    memberNo:'Member no.',
+    ordersTitle:'Orders · Order care', noOrders:'No orders yet',
+    st_received:'Received', st_preparing:'Preparing', st_delivering:'On the way', st_done:'Delivered',
+    itemsN:'{n} items',
+    addrPageTitle:'Delivery addresses', addAddr:'Add address', defaultBadge:'Default',
+    addrName:'Recipient', addrPhone:'Phone', addrAddr:'Address', addrDetail:'Detail (optional)',
+    addrPh:'Street, ward/district', detailPh:'Building, unit no.',
+    setDefault:'Set as default', selectAddr:'Deliver here', noAddr:'No addresses saved',
+    editAddr:'Edit', delAddr:'Delete', newAddr:'New address', delConfirm:'Delete this address?',
+    saveAddr:'Save', savedAddr:'Address saved', needName:'Please enter the recipient name', needPhone:'Please enter a phone number', needAddrInput:'Please enter the address',
+    pointsTitle:'Points · Coupons', balance:'My points', history:'Points history', noHistory:'No point history yet',
+    couponTitle:'Coupons', noCoupons:'No coupons yet', used:'Used', validTo:'Valid until {d}',
+    codeCopied:'Coupon code copied', availableN:'{n} available',
+    inqTitle:'My inquiries', newInq:'New inquiry', typeBulk:'Bulk order', typeBoss:'For owners',
+    inqPh:'Write your message (e.g. catering quote for 30 people)',
+    inqSubmit:'Send', inqSent:'Inquiry received. We will get back to you soon!', noInq:'No inquiries yet',
+    statusOpen:'Received', statusDone:'Answered', contactLbl:'Contact', bodyLbl:'Message',
+    needBody:'Please write your message', inqTypeLbl:'Type',
+    aboutKicker:'About Vina Fresh', aboutTitle:'How we keep\nfreshness intact',
+    intro:'At Vina Fresh, freshness comes first. Everything is prepared at the source, managed in a cold chain and kept at the right temperature from our shelves to your door. We only sell what arrived this morning.',
+    freshT:'Freshness', freshB:'We log temperature and time from arrival to sale, and display only what was prepared the same day.',
+    coldT:'Cold-chain delivery', coldB:'Dedicated chilled and frozen vehicles plus insulated packing keep it fresh to your door.',
+    storeTitle:'Our stores', store1:'Store 1', store2:'Store 2', hours:'Open', tel:'Phone',
+    askBtn:'Ask about an order',
+    langTitle:'Language', showWelcome:'View the welcome screen again', logoutConfirm:'Log out?',
+    yes:'Yes', no:'Cancel',
+    doneTitle:'Your order is in!', doneSub:'We will check it and prepare it with care',
+    doneNo:'Order no.', viewOrders:'View orders', keepShop:'Keep shopping',
+    transferNote:'When transferring, put the last 3 digits of the order number in the memo.',
+    pointEarnMemo:'Purchase points', pointUseMemo:'Points used',
+    welcomeAgain:'Back to the first screen'
+  },
+  ja:{
+    navHome:'ホーム', navSearch:'検索', navCart:'カート', navMy:'マイ',
+    back:'戻る', close:'閉じる', cancel:'キャンセル', save:'保存', del:'削除', edit:'編集', add:'追加',
+    more:'もっと見る', all:'すべて', copy:'コピー', copied:'コピーしました', guest:'ゲスト',
+    login:'ログイン', logout:'ログアウト', settings:'設定', confirm:'OK',
+    welcomeSub:'ビナフレッシュ お買い物モール',
+    welcomeTag:'新鮮なまま、\nコールドチェーンで玄関まで。',
+    feat1:'新鮮な商品', feat2:'コールドチェーン配送', feat3:'近くの店舗情報',
+    start:'はじめる', browse:'ログインせずに見る',
+    lTitle:'ようこそ、\nVina Freshへ', lSub:'ログインしてポイントをためましょう。',
+    tabLogin:'ログイン', tabSignup:'会員登録',
+    google:'Googleで続ける', apple:'Appleで続ける', kakao:'カカオトーク', zalo:'Zalo', soon:'準備中',
+    orEmail:'またはメール・電話番号',
+    idLabel:'ID', idPh:'メールまたは電話番号',
+    pwLabel:'パスワード', pwPh:'パスワードを入力',
+    loginBtn:'ログイン', forgot:'パスワードをお忘れの方',
+    signupName:'お名前', signupNamePh:'お名前を入力', signupBtn:'会員登録',
+    agree:'利用規約と個人情報保護方針に同意します。',
+    demoHint:'デモ画面です。任意の内容でログインすると基本会員「덩어리」で始まります。',
+    loginOk:'ログインしました。ようこそ、{name}さん！',
+    needId:'IDを入力してください', needPw:'パスワードを入力してください',
+    forgotMsg:'パスワード再設定は準備中です。店舗（031-000-1024）までお問い合わせください。',
+    socialSoon:'このログインは準備中です。',
+    signupOk:'会員登録が完了しました。덩어리会員として始まります。',
+    guestStart:'ゲストとして閲覧中です',
+    searchPh:'商品を検索',
+    promoTag:'今週の特典', promoTitle:'主なプロモーション商品', mainTitle:'代表商品',
+    eventsTitle:'イベント · お知らせ', eventTag:'イベント', noticeTag:'お知らせ',
+    cat_all:'すべて', cat_veg:'野菜', cat_fruit:'果物', cat_meat:'肉', cat_seafood:'魚介', cat_processed:'加工食品',
+    b1t:'旬の野菜・果物がお買い得', b1s:'最大30%オフ · 本日入荷分',
+    b2t:'₫300,000以上\n送料無料', b2s:'新鮮なまま玄関まで',
+    b3t:'初回注文10%クーポン', b3s:'会員登録後すぐにクーポンボックスで確認できます',
+    recent:'最近の検索', clearAll:'すべて削除', findCat:'カテゴリーから探す', viewAll:'すべて見る',
+    popular:'人気の検索', noRecent:'最近の検索はありません',
+    countN:'商品{n}個', sortPopular:'人気順', sortLow:'価格が安い順', sortHigh:'価格が高い順', sortNew:'新着順',
+    noResult:'検索結果がありません', noResultSub:'別のキーワードやカテゴリーをお試しください',
+    soldOut:'売り切れ', addCart:'カートに入れる', added:'カートに入れました',
+    coldBadge:'コールドチェーン配送', promoBadge:'プロモーション',
+    infoDelivery:'配送', infoPay:'支払い', infoKeep:'保存方法', infoOrigin:'原産地',
+    deliveryVal:'コールドチェーン配送', payVal:'現金決済（COD）',
+    qtyLbl:'数量', sumLbl:'合計', detailInfo:'商品詳細',
+    wish:'お気に入り', cartBtn:'カート', buyNow:'今すぐ注文',
+    detailNote:'産地で下処理し、コールドチェーンでお届けします。受け取り後すぐに冷蔵保存してください。',
+    cartTitle:'カート', cartEmpty:'カートは空です', cartEmptySub:'新鮮な食材を選んでみましょう', goShop:'買い物へ',
+    addrTitle:'お届け先', change:'変更', payTitle:'支払い方法',
+    payCod:'現金決済（配達時払い・COD）', payCodSub:'配達員に現金でお支払いします',
+    payTransfer:'銀行振込',
+    itemAmount:'商品金額', shipFee:'送料', totalPay:'お支払い総額', earnPoint:'獲得予定ポイント',
+    orderBtn:'注文する', freeShipNote:'₫300,000以上は送料無料', freeShip:'無料',
+    needAddr:'お届け先を先に登録してください', removed:'カートから削除しました',
+    myTitle:'マイ', pointsLbl:'保有ポイント', cardHint:'店舗でQRを見せると\nポイントがたまります。',
+    menuOrders:'注文履歴・注文管理', menuAddr:'お届け先管理', menuPoints:'ポイント・クーポン',
+    menuInq:'お問い合わせ履歴', menuAbout:'ビナフレッシュ紹介', menuLang:'言語設定',
+    guestCta:'ログインして会員特典を受け取りましょう', guestCtaSub:'ログインするとポイントと会員QRが使えます',
+    memberNo:'会員番号',
+    ordersTitle:'注文履歴・注文管理', noOrders:'まだ注文履歴がありません',
+    st_received:'注文受付', st_preparing:'商品準備中', st_delivering:'配送中', st_done:'配送完了',
+    itemsN:'商品{n}点',
+    addrPageTitle:'お届け先管理', addAddr:'お届け先を追加', defaultBadge:'既定',
+    addrName:'受取人', addrPhone:'電話番号', addrAddr:'住所', addrDetail:'詳細住所（任意）',
+    addrPh:'番地・通り・地区', detailPh:'建物名・号室',
+    setDefault:'既定のお届け先にする', selectAddr:'この住所に届ける', noAddr:'登録されたお届け先がありません',
+    editAddr:'編集', delAddr:'削除', newAddr:'新しいお届け先', delConfirm:'このお届け先を削除しますか？',
+    saveAddr:'保存', savedAddr:'お届け先を保存しました', needName:'受取人を入力してください', needPhone:'電話番号を入力してください', needAddrInput:'住所を入力してください',
+    pointsTitle:'ポイント・クーポン', balance:'保有ポイント', history:'獲得・利用履歴', noHistory:'まだポイント履歴がありません',
+    couponTitle:'クーポン', noCoupons:'クーポンがありません', used:'使用済み', validTo:'{d}まで',
+    codeCopied:'クーポンコードをコピーしました', availableN:'利用可能{n}枚',
+    inqTitle:'お問い合わせ履歴', newInq:'お問い合わせ', typeBulk:'大量注文のご相談', typeBoss:'オーナー様窓口',
+    inqPh:'内容をご記入ください（例：30名分のケータリング見積）',
+    inqSubmit:'送信', inqSent:'お問い合わせを受け付けました。追ってご連絡します。', noInq:'まだお問い合わせはありません',
+    statusOpen:'受付', statusDone:'回答済み', contactLbl:'連絡先', bodyLbl:'内容',
+    needBody:'内容を入力してください', inqTypeLbl:'種類',
+    aboutKicker:'ビナフレッシュ紹介', aboutTitle:'新鮮さを守る\n私たちのやり方',
+    intro:'ビナフレッシュは鮮度を何より大切にしています。産地で下処理した商品をコールドチェーンで管理し、店頭からお届けまで温度を保って玄関先までお届けします。毎朝入荷した商品だけを販売しています。',
+    freshT:'鮮度', freshB:'入荷から販売までの温度と時間を記録し、当日下処理した商品だけを並べます。',
+    coldT:'コールドチェーン配送', coldB:'冷蔵・冷凍専用車と保冷梱包で、ご自宅の前まで鮮度を保ちます。',
+    storeTitle:'店舗情報', store1:'店舗1', store2:'店舗2', hours:'営業時間', tel:'電話',
+    askBtn:'注文について問い合わせる',
+    langTitle:'言語設定', showWelcome:'ウェルカム画面をもう一度見る', logoutConfirm:'ログアウトしますか？',
+    yes:'はい', no:'キャンセル',
+    doneTitle:'ご注文を受け付けました！', doneSub:'店舗で確認のうえ、丁寧にご用意します',
+    doneNo:'注文番号', viewOrders:'注文履歴を見る', keepShop:'買い物を続ける',
+    transferNote:'お振込みの際は、注文番号の下3桁を送金者名にご記入ください。',
+    pointEarnMemo:'購入ポイント', pointUseMemo:'ポイント利用',
+    welcomeAgain:'最初の画面に戻りました'
+  },
+  zh:{
+    navHome:'首页', navSearch:'搜索', navCart:'购物车', navMy:'我的',
+    back:'返回', close:'关闭', cancel:'取消', save:'保存', del:'删除', edit:'编辑', add:'添加',
+    more:'查看更多', all:'全部', copy:'复制', copied:'已复制', guest:'游客',
+    login:'登录', logout:'退出登录', settings:'设置', confirm:'确定',
+    welcomeSub:'Vina Fresh 生鲜购物商城',
+    welcomeTag:'新鲜如初，\n冷链直达家门口。',
+    feat1:'新鲜商品', feat2:'冷链配送', feat3:'附近门店信息',
+    start:'开始', browse:'不登录先逛逛',
+    lTitle:'欢迎你，\n这里是 Vina Fresh', lSub:'登录即可累计积分。',
+    tabLogin:'登录', tabSignup:'注册',
+    google:'使用 Google 继续', apple:'使用 Apple 继续', kakao:'KakaoTalk', zalo:'Zalo', soon:'即将上线',
+    orEmail:'或使用邮箱 · 手机号',
+    idLabel:'账号', idPh:'邮箱或手机号',
+    pwLabel:'密码', pwPh:'请输入密码',
+    loginBtn:'登录', forgot:'找回密码',
+    signupName:'姓名', signupNamePh:'请输入姓名', signupBtn:'注册',
+    agree:'我已同意服务条款与隐私政策。',
+    demoHint:'这是演示页面。随便输入即可用默认会员「덩어리」登录。',
+    loginOk:'已登录，欢迎 {name}！',
+    needId:'请输入账号', needPw:'请输入密码',
+    forgotMsg:'找回密码功能正在准备中，请联系门店（031-000-1024）。',
+    socialSoon:'该登录方式正在准备中。',
+    signupOk:'注册完成！将以 덩어리 会员身份开始。',
+    guestStart:'正在以游客身份浏览',
+    searchPh:'搜索你想要的商品',
+    promoTag:'本周优惠', promoTitle:'主要促销商品', mainTitle:'代表商品',
+    eventsTitle:'活动 · 公告', eventTag:'活动', noticeTag:'公告',
+    cat_all:'全部', cat_veg:'蔬菜', cat_fruit:'水果', cat_meat:'肉类', cat_seafood:'水产', cat_processed:'加工食品',
+    b1t:'当季蔬菜水果特价', b1s:'最高30%折扣 · 今日到货',
+    b2t:'满 ₫300,000\n免配送费', b2s:'新鲜一路送到家门口',
+    b3t:'首单10%优惠券', b3s:'注册后即可在优惠券中查看',
+    recent:'最近搜索', clearAll:'全部删除', findCat:'按分类查找', viewAll:'查看全部',
+    popular:'热门搜索', noRecent:'暂无最近搜索',
+    countN:'商品 {n} 个', sortPopular:'人气', sortLow:'价格从低到高', sortHigh:'价格从高到低', sortNew:'最新',
+    noResult:'没有找到商品', noResultSub:'试试其他关键词或分类',
+    soldOut:'售罄', addCart:'加入购物车', added:'已加入购物车',
+    coldBadge:'冷链配送', promoBadge:'促销',
+    infoDelivery:'配送', infoPay:'支付', infoKeep:'保存方式', infoOrigin:'原产地',
+    deliveryVal:'冷链配送', payVal:'货到付款（COD）',
+    qtyLbl:'数量', sumLbl:'合计', detailInfo:'商品详情',
+    wish:'收藏', cartBtn:'购物车', buyNow:'立即下单',
+    detailNote:'产地预处理并全程冷链配送，收到后请立即冷藏。',
+    cartTitle:'购物车', cartEmpty:'购物车是空的', cartEmptySub:'挑选一些新鲜食材吧', goShop:'去逛逛',
+    addrTitle:'收货地址', change:'更改', payTitle:'支付方式',
+    payCod:'货到付款（COD）', payCodSub:'向配送员支付现金',
+    payTransfer:'银行转账',
+    itemAmount:'商品金额', shipFee:'配送费', totalPay:'应付总额', earnPoint:'预计获得积分',
+    orderBtn:'下单', freeShipNote:'满 ₫300,000 免配送费', freeShip:'免费',
+    needAddr:'请先添加收货地址', removed:'已从购物车删除',
+    myTitle:'我的', pointsLbl:'持有积分', cardHint:'在门店出示二维码\n即可累计积分。',
+    menuOrders:'订单记录 · 订单管理', menuAddr:'收货地址管理', menuPoints:'积分 · 优惠券',
+    menuInq:'咨询记录', menuAbout:'Vina Fresh 介绍', menuLang:'语言设置',
+    guestCta:'登录后享受会员优惠', guestCtaSub:'登录后可使用积分和会员二维码',
+    memberNo:'会员编号',
+    ordersTitle:'订单记录 · 订单管理', noOrders:'暂无订单记录',
+    st_received:'已接单', st_preparing:'备货中', st_delivering:'配送中', st_done:'已送达',
+    itemsN:'{n} 件商品',
+    addrPageTitle:'收货地址管理', addAddr:'添加地址', defaultBadge:'默认',
+    addrName:'收件人', addrPhone:'电话', addrAddr:'地址', addrDetail:'详细地址（可选）',
+    addrPh:'街道、门牌、区', detailPh:'楼栋、房号',
+    setDefault:'设为默认地址', selectAddr:'配送到此地址', noAddr:'暂无收货地址',
+    editAddr:'编辑', delAddr:'删除', newAddr:'新地址', delConfirm:'删除此地址？',
+    saveAddr:'保存', savedAddr:'已保存地址', needName:'请输入收件人姓名', needPhone:'请输入电话', needAddrInput:'请输入地址',
+    pointsTitle:'积分 · 优惠券', balance:'持有积分', history:'获取 · 使用记录', noHistory:'暂无积分记录',
+    couponTitle:'优惠券', noCoupons:'暂无优惠券', used:'已使用', validTo:'有效期至 {d}',
+    codeCopied:'已复制优惠码', availableN:'可用 {n} 张',
+    inqTitle:'咨询记录', newInq:'咨询', typeBulk:'大量订购咨询', typeBoss:'店主专区',
+    inqPh:'请输入咨询内容（例：30人份餐饮报价）',
+    inqSubmit:'提交', inqSent:'已收到咨询，我们会尽快联系您！', noInq:'暂无咨询记录',
+    statusOpen:'已受理', statusDone:'已回复', contactLbl:'联系方式', bodyLbl:'内容',
+    needBody:'请输入内容', inqTypeLbl:'类型',
+    aboutKicker:'Vina Fresh 介绍', aboutTitle:'守护新鲜的\n我们的方式',
+    intro:'Vina Fresh 把新鲜放在第一位。商品在产地预处理，全程冷链管理，从门店陈列到配送都保持合适温度，直达您家门口。我们只售卖当天早晨到货的商品。',
+    freshT:'新鲜度', freshB:'记录从入库到销售的溫度与时间，只陈列当天处理好的商品。',
+    coldT:'冷链配送', coldB:'冷藏、冷冻专用车辆与保温包装，把新鲜保持到您家门口。',
+    storeTitle:'门店信息', store1:'门店 1', store2:'门店 2', hours:'营业时间', tel:'电话',
+    askBtn:'订单咨询',
+    langTitle:'语言设置', showWelcome:'再次查看欢迎页', logoutConfirm:'要退出登录吗？',
+    yes:'确定', no:'取消',
+    doneTitle:'订单已受理！', doneSub:'门店确认后会用心为您备货',
+    doneNo:'订单编号', viewOrders:'查看订单', keepShop:'继续购物',
+    transferNote:'转账时请在附言中填写订单号后三位。',
+    pointEarnMemo:'购物积分', pointUseMemo:'使用积分',
+    welcomeAgain:'已回到首屏'
+  }
+};
+
+/* ---------- catalog ---------- */
+const CATS = ['all','veg','fruit','meat','seafood','processed'];
+
+const KEEP = {
+  veg:{ko:'냉장 4~7일 · 받은 뒤 씻어 밀폐 보관',vi:'Ngăn mát 4–7 ngày · rửa và đậy kín sau khi nhận',en:'Fridge 4–7 days · wash and seal after delivery',ja:'冷蔵4〜7日 · 受け取り後は洗って密閉保存',zh:'冷藏4~7天 · 收到后清洗密封保存'},
+  fruit:{ko:'냉장 5~10일 · 후숙 전 실온 보관',vi:'Ngăn mát 5–10 ngày · để nhiệt độ phòng nếu chưa chín',en:'Fridge 5–10 days · room temp until ripe',ja:'冷蔵5〜10日 · 追熟前は常温',zh:'冷藏5~10天 · 未熟时可常温'},
+  meat:{ko:'냉동 -18℃ · 해동 후 당일 소비',vi:'Đông lạnh -18℃ · dùng trong ngày sau khi rã đông',en:'Freezer -18℃ · use the day it thaws',ja:'冷凍-18℃ · 解凍後は当日中に',zh:'冷冻-18℃，解冻后当天食用'},
+  seafood:{ko:'냉장 1~2일 · 냉동 보관 권장',vi:'Ngăn mát 1–2 ngày · nên đông lạnh',en:'Fridge 1–2 days · freezing recommended',ja:'冷蔵1〜2日 · 冷凍保存推奨',zh:'冷藏1~2天 · 建议冷冻'},
+  processed:{ko:'냉장 보관 · 개봉 후 당일 소비',vi:'Bảo quản lạnh · dùng trong ngày sau khi mở',en:'Keep chilled · use the day it is opened',ja:'冷蔵保存 · 開封後は当日中に',zh:'冷藏保存 · 开封后当天食用'}
+};
+
+const PRODUCTS = [
+  { id:'mango', cat:'fruit', price:75000, orig:95000, deal:true, hot:true, art:'mango', created:8,
+    name:{ko:'베트남 직송 망고',vi:'Xoài Việt Nam',en:'Vietnamese Mango',ja:'ベトナム産マンゴー',zh:'越南芒果'},
+    unit:{ko:'1봉 (2~3입, 약 1kg)',vi:'1 túi (2–3 quả, ~1 kg)',en:'1 bag (2–3 pcs, ~1 kg)',ja:'1袋（2〜3個・約1kg）',zh:'1袋（2~3个，约1公斤）'},
+    origin:{ko:'베트남 동나이성',vi:'Đồng Nai, Việt Nam',en:'Dong Nai, Vietnam',ja:'ベトナム・ドンナイ省',zh:'越南 同奈省'},
+    desc:{ko:'달콤하고 향긋한 남부산 망고. 바로 먹기 좋게 후숙해서 보내드려요. 씨가 작고 과육이 두툼합니다.',
+          vi:'Xoài miền Nam thơm ngọt, chín tự nhiên, ăn ngay rất ngon. Hạt nhỏ, thịt dày.',
+          en:'Sweet, fragrant southern mangoes, ripened and ready to eat. Small stone, thick flesh.',
+          ja:'甘く香り高い南部産マンゴー。食べ頃に追熟済み。種が小さく果肉が厚い品種です。',
+          zh:'香甜的越南南部芒果，已熟成开袋即食。果核小、果肉厚。'} },
+  { id:'dragon', cat:'fruit', price:45000, orig:0, hot:true, art:'dragon', created:11,
+    name:{ko:'용과 (1입)',vi:'Thanh long (1 quả)',en:'Dragon Fruit (1 pc)',ja:'ドラゴンフルーツ（1個）',zh:'火龙果（1个）'},
+    unit:{ko:'1입 (약 400g)',vi:'1 quả (~400 g)',en:'1 pc (~400 g)',ja:'1個（約400g）',zh:'1个（约400克）'},
+    origin:{ko:'베트남 빈투언성',vi:'Bình Thuận, Việt Nam',en:'Binh Thuan, Vietnam',ja:'ベトナム・ビントゥアン省',zh:'越南 平顺省'},
+    desc:{ko:'붉은 껍질에 씨앗이 톡톡 씹히는 용과. 담백하고 시원한 단맛이라 아침 식사에 잘 어울려요.',
+          vi:'Thanh long ruột trắng, vị ngọt thanh, mát, rất hợp cho bữa sáng.',
+          en:'Red-skinned dragon fruit with a clean, cool sweetness — an easy breakfast fruit.',
+          ja:'赤い皮のドラゴンフルーツ。すっきりした甘さで朝食にも合います。',
+          zh:'红皮火龙果，清甜爽口，适合当作早餐水果。'} },
+  { id:'lime', cat:'fruit', price:15000, orig:0, art:'lime', created:9,
+    name:{ko:'라임 500g',vi:'Chanh xanh 500 g',en:'Lime 500 g',ja:'ライム 500g',zh:'青柠 500克'},
+    unit:{ko:'500g (약 6~8입)',vi:'500 g (6–8 quả)',en:'500 g (6–8 pcs)',ja:'500g（6〜8個）',zh:'500克（6~8个）'},
+    origin:{ko:'베트남 벤째성',vi:'Bến Tre, Việt Nam',en:'Ben Tre, Vietnam',ja:'ベトナム・ベンチェ省',zh:'越南 槟椥省'},
+    desc:{ko:'향이 진한 베트남 라임. 쌀국수와 반미, 음료에 한 조각씩 짜 넣어 보세요.',
+          vi:'Chanh xanh thơm đậm, thêm một lát vào phở, bánh mì hay đồ uống là chuẩn vị.',
+          en:'Deeply fragrant Vietnamese limes — a squeeze for pho, bánh mì or drinks.',
+          ja:'香りの強いベトナム産ライム。フォーやバインミー、飲み物にどうぞ。',
+          zh:'香气浓郁的越南青柠，挤在米粉、法棍或饮料里都很搭。'} },
+  { id:'morningglory', cat:'veg', price:12000, orig:15000, deal:true, art:'greens', created:10,
+    name:{ko:'공심채 (모닝글로리) 1단',vi:'Rau muống 1 bó',en:'Morning Glory 1 bunch',ja:'空芯菜（モーニンググローリー）1束',zh:'空心菜 1把'},
+    unit:{ko:'1단 (약 400g)',vi:'1 bó (~400 g)',en:'1 bunch (~400 g)',ja:'1束（約400g）',zh:'1把（约400克）'},
+    origin:{ko:'베트남 롱안성',vi:'Long An, Việt Nam',en:'Long An, Vietnam',ja:'ベトナム・ロンアン省',zh:'越南 隆安省'},
+    desc:{ko:'쌀국수에 빠질 수 없는 아삭한 공심채. 마늘 볶음이나 뜨거운 육수에 데쳐 드세요.',
+          vi:'Rau muống giòn tươi, xào tỏi hay trần với nước dùng nóng đều ngon.',
+          en:'Crisp water spinach — stir-fry with garlic or blanch in hot broth.',
+          ja:'シャキッとした空芯菜。にんにく炒めや熱いスープにさっとくぐらせて。',
+          zh:'爽脆的空心菜，蒜炒或烫入热汤都很美味。'} },
+  { id:'cilantro', cat:'veg', price:8000, orig:0, art:'herb', created:7,
+    name:{ko:'고수 (생) 1단',vi:'Ngò rí 1 bó',en:'Fresh Cilantro 1 bunch',ja:'パクチー 1束',zh:'香菜 1把'},
+    unit:{ko:'1단 (약 100g)',vi:'1 bó (~100 g)',en:'1 bunch (~100 g)',ja:'1束（約100g）',zh:'1把（约100克）'},
+    origin:{ko:'베트남 다랏',vi:'Đà Lạt, Việt Nam',en:'Da Lat, Vietnam',ja:'ベトナム・ダラット',zh:'越南 大叻'},
+    desc:{ko:'향긋한 생 고수. 쌀국수와 월남쌈 마지막에 올려 향을 살려 주세요.',
+          vi:'Ngò rí thơm, thêm vào phở và gỏi cuốn ở bước cuối là chuẩn vị.',
+          en:'Fragrant fresh cilantro — the finishing touch for pho and spring rolls.',
+          ja:'香り高い生パクチー。フォーや生春巻きの仕上げに。',
+          zh:'香气清新的香菜，是米粉和春卷的最后一道点缀。'} },
+  { id:'bokchoy', cat:'veg', price:10000, orig:0, art:'bokchoy', created:6,
+    name:{ko:'청경채 1단',vi:'Cải thìa 1 bó',en:'Bok Choy 1 bunch',ja:'チンゲン菜 1束',zh:'小白菜 1把'},
+    unit:{ko:'1단 (약 300g)',vi:'1 bó (~300 g)',en:'1 bunch (~300 g)',ja:'1束（約300g）',zh:'1把（约300克）'},
+    origin:{ko:'베트남 다랏',vi:'Đà Lạt, Việt Nam',en:'Da Lat, Vietnam',ja:'ベトナム・ダラット',zh:'越南 大叻'},
+    desc:{ko:'줄기가 촉촉하고 잎이 부드러운 청경채. 볶음이나 국에 넣어도 쉽게 물러지지 않아요.',
+          vi:'Cải thìa thân mọng, lá mềm, xào hay nấu canh đều không bị nhũn.',
+          en:'Plump-stemmed bok choy with tender leaves — holds up in stir-fries and soups.',
+          ja:'茎がみずみずしく葉がやわらかいチンゲン菜。炒め物やスープでも崩れにくい。',
+          zh:'茎部饱满、叶片柔嫩的小白菜，炒菜煮汤都不易软烂。'} },
+  { id:'brisket', cat:'meat', price:145000, orig:180000, deal:true, hot:true, art:'beef', created:12,
+    name:{ko:'냉동 차돌박이 500g',vi:'Gầu bò đông lạnh 500 g',en:'Frozen Beef Brisket 500 g',ja:'牛バラ薄切り（冷凍）500g',zh:'冷冻牛胸肉片 500克'},
+    unit:{ko:'1팩 (500g)',vi:'1 gói (500 g)',en:'1 pack (500 g)',ja:'1パック（500g）',zh:'1包（500克）'},
+    origin:{ko:'호주산',vi:'Nhập khẩu Úc',en:'Australia',ja:'オーストラリア産',zh:'澳大利亚产'},
+    desc:{ko:'얇게 썬 고소한 차돌박이. 쌀국수 토핑, 구이, 숙주 볶음까지 두루 쓰기 좋아요.',
+          vi:'Gầu bò thái mỏng béo ngậy, dùng cho phở, nướng hay xào giá đỗ đều ngon.',
+          en:'Thinly sliced rich brisket — great for pho, grilling or stir-fried with sprouts.',
+          ja:'薄切りで旨みのある牛バラ。フォーのトッピングにも焼きにも使えます。',
+          zh:'薄切香浓的牛胸肉，做米粉配料、烧烤或炒豆芽都合适。'} },
+  { id:'pork', cat:'meat', price:89000, orig:0, art:'pork', created:4,
+    name:{ko:'돼지 삼겹살 500g',vi:'Ba chỉ heo 500 g',en:'Pork Belly 500 g',ja:'豚バラ肉 500g',zh:'猪五花肉 500克'},
+    unit:{ko:'1팩 (500g)',vi:'1 gói (500 g)',en:'1 pack (500 g)',ja:'1パック（500g）',zh:'1包（500克）'},
+    origin:{ko:'베트남 하남성',vi:'Hà Nam, Việt Nam',en:'Ha Nam, Vietnam',ja:'ベトナム・ハナム省',zh:'越南 河南省'},
+    desc:{ko:'지방과 살코기 비율이 좋은 삼겹살. 두툼하게 썰어 구이나 월남쌈용으로 즐겨 보세요.',
+          vi:'Ba chỉ heo tỉ lệ nạc mỡ cân đối, thái dày để nướng hoặc cuốn gỏi.',
+          en:'Balanced pork belly — slice thick for grilling or fresh spring rolls.',
+          ja:'脂身と赤身のバランスが良い豚バラ。厚めに切って焼きや生春巻きに。',
+          zh:'肥瘦比例适中的猪五花，切厚片烧烤或包春卷都很棒。'} },
+  { id:'shrimp', cat:'seafood', price:120000, orig:140000, deal:true, art:'shrimp', created:13,
+    name:{ko:'생 새우 300g',vi:'Tôm sú tươi 300 g',en:'Fresh Tiger Prawns 300 g',ja:'生エビ 300g',zh:'鲜虾 300克'},
+    unit:{ko:'300g (약 12~15미)',vi:'300 g (12–15 con)',en:'300 g (12–15 pcs)',ja:'300g（12〜15尾）',zh:'300克（12~15只）'},
+    origin:{ko:'베트남 까마우성',vi:'Cà Mau, Việt Nam',en:'Ca Mau, Vietnam',ja:'ベトナム・カマウ省',zh:'越南 金瓯省'},
+    desc:{ko:'탱탱한 생 새우. 월남쌈에 올리거나 소금구이로 즐기기 좋아요.',
+          vi:'Tôm sú tươi chắc thịt, ăn gỏi cuốn hay nướng muối đều ngon.',
+          en:'Firm fresh prawns — perfect for spring rolls or salt-grilled.',
+          ja:'プリッとした生エビ。生春巻きや塩焼きに。',
+          zh:'肉质弹牙的鲜虾，包春卷或盐烤都好吃。'} },
+  { id:'basa', cat:'seafood', price:65000, orig:0, art:'fish', created:5,
+    name:{ko:'바사 생선 필레 500g',vi:'Cá basa phi lê 500 g',en:'Basa Fish Fillet 500 g',ja:'バサ魚フィレ 500g',zh:'巴沙鱼柳 500克'},
+    unit:{ko:'1팩 (500g, 냉동)',vi:'1 gói (500 g, đông lạnh)',en:'1 pack (500 g, frozen)',ja:'1パック（500g・冷凍）',zh:'1包（500克，冷冻）'},
+    origin:{ko:'베트남 안장성',vi:'An Giang, Việt Nam',en:'An Giang, Vietnam',ja:'ベトナム・アンザン省',zh:'越南 安江省'},
+    desc:{ko:'뼈 없이 손질된 바사 필레. 가볍게 밀가루를 입혀 구우면 아이들도 잘 먹어요.',
+          vi:'Cá basa phi lê rút xương, áo chút bột rồi chiên là trẻ em cũng thích.',
+          en:'Boneless basa fillets — a light dusting of flour and pan-fry, kid-friendly.',
+          ja:'骨を抜いたバサのフィレ。薄く粉をまぶして焼くと子どもも喜びます。',
+          zh:'去骨巴沙鱼柳，裹薄粉煎一煎，孩子也爱吃。'} },
+  { id:'noodles', cat:'processed', price:18000, orig:0, art:'noodles', created:3,
+    name:{ko:'생 쌀국수 면 500g',vi:'Bún tươi 500 g',en:'Fresh Rice Noodles 500 g',ja:'生ビーフン（ブン）500g',zh:'新鲜米粉 500克'},
+    unit:{ko:'1팩 (500g)',vi:'1 gói (500 g)',en:'1 pack (500 g)',ja:'1パック（500g）',zh:'1包（500克）'},
+    origin:{ko:'베트남 호찌민시',vi:'TP. Hồ Chí Minh, Việt Nam',en:'Ho Chi Minh City, Vietnam',ja:'ベトナム・ホーチミン市',zh:'越南 胡志明市'},
+    desc:{ko:'쫄깃하고 부드러운 생 면. 끓는 물에 10초만 데쳐 쌀국수·분차에 바로 쓰세요.',
+          vi:'Sợi bún tươi dai mềm, trần 10 giây trong nước sôi là dùng ngay.',
+          en:'Soft, chewy fresh noodles — blanch 10 seconds and serve.',
+          ja:'やわらかく弾力のある生麺。熱湯で10秒ゆでてすぐ使えます。',
+          zh:'柔软弹牙的新鲜米粉，沸水烫10秒即可使用。'} },
+  { id:'fishsauce', cat:'processed', price:65000, orig:0, art:'bottle', created:2,
+    name:{ko:'느억맘 피쉬소스 500ml',vi:'Nước mắm Phú Quốc 500 ml',en:'Phu Quoc Fish Sauce 500 ml',ja:'ヌクマム（フィッシュソース）500ml',zh:'富国鱼露 500毫升'},
+    unit:{ko:'1병 (500ml)',vi:'1 chai (500 ml)',en:'1 bottle (500 ml)',ja:'1本（500ml）',zh:'1瓶（500毫升）'},
+    origin:{ko:'베트남 푸꾸옥',vi:'Phú Quốc, Việt Nam',en:'Phu Quoc, Vietnam',ja:'ベトナム・フーコック島',zh:'越南 富国岛'},
+    desc:{ko:'푸꾸옥 전통 방식으로 숙성한 진한 피쉬소스. 느억쩜 소스의 기본이에요.',
+          vi:'Nước mắm Phú Quốc ủ truyền thống, đậm vị, chuẩn làm nước chấm.',
+          en:'Traditionally aged Phu Quoc fish sauce — the base of nước chấm.',
+          ja:'フーコック島の伝統製法で熟成した濃厚なヌクマム。ヌクチャムの基本。',
+          zh:'富国岛传统酿造的浓郁鱼露，是蘸汁的基础。'} },
+  { id:'coconut', cat:'processed', price:35000, orig:42000, deal:true, art:'coconut', created:10,
+    name:{ko:'코코넛워터 1L',vi:'Nước dừa tươi 1 L',en:'Fresh Coconut Water 1 L',ja:'ココナッツウォーター 1L',zh:'椰子水 1升'},
+    unit:{ko:'1L (2~3잔)',vi:'1 L (2–3 ly)',en:'1 L (2–3 glasses)',ja:'1L（2〜3杯）',zh:'1升（2~3杯）'},
+    origin:{ko:'베트남 벤째성',vi:'Bến Tre, Việt Nam',en:'Ben Tre, Vietnam',ja:'ベトナム・ベンチェ省',zh:'越南 槟椥省'},
+    desc:{ko:'달콤하고 깔끔한 생 코코넛 워터. 차갑게 해서 그대로 마셔 주세요.',
+          vi:'Nước dừa tươi ngọt mát, ngon nhất khi ướp lạnh.',
+          en:'Light, sweet coconut water. Best served well chilled.',
+          ja:'すっきり甘い生ココナッツウォーター。よく冷やしてどうぞ。',
+          zh:'清甜爽口的椰子水，冰镇后直接饮用最好。'} },
+  { id:'banhmi', cat:'processed', price:12000, orig:0, art:'banhmi', created:6,
+    name:{ko:'반미 바게트 1개',vi:'Bánh mì 1 ổ',en:'Vietnamese Baguette 1 loaf',ja:'バインミー用バゲット 1本',zh:'越式法棍 1个'},
+    unit:{ko:'1개 (약 60g)',vi:'1 ổ (~60 g)',en:'1 loaf (~60 g)',ja:'1本（約60g）',zh:'1个（约60克）'},
+    origin:{ko:'베트남 호찌민시',vi:'TP. Hồ Chí Minh, Việt Nam',en:'Ho Chi Minh City, Vietnam',ja:'ベトナム・ホーチミン市',zh:'越南 胡志明市'},
+    desc:{ko:'겉은 바삭하고 속은 쫄깃한 반미 전용 바게트. 반미 샌드위치에 딱 맞아요.',
+          vi:'Vỏ giòn ruột mềm, chuẩn để làm bánh mì kẹp.',
+          en:'Crisp crust, soft crumb — made for bánh mì sandwiches.',
+          ja:'外はパリッと中はもっちり。バインミー用のバゲット。',
+          zh:'外脆内软的越式法棍，做三明治正合适。'} },
+  { id:'phokit', cat:'processed', price:95000, orig:115000, deal:true, hot:true, art:'pho', created:14,
+    name:{ko:'베트남 쌀국수 밀키트 (2인분)',vi:'Bộ phở bò (2 người)',en:'Beef Pho Kit (serves 2)',ja:'ベトナム風フォーキット（2人前）',zh:'越南牛肉粉套装（2人份）'},
+    unit:{ko:'1세트 (2인분)',vi:'1 bộ (2 người ăn)',en:'1 kit (serves 2)',ja:'1セット（2人前）',zh:'1套（2人份）'},
+    origin:{ko:'베트남 호찌민시',vi:'TP. Hồ Chí Minh, Việt Nam',en:'Ho Chi Minh City, Vietnam',ja:'ベトナム・ホーチミン市',zh:'越南 胡志明市'},
+    desc:{ko:'육수와 소고기, 쌀국수 면, 고명까지 한 번에. 10분이면 베트남의 맛이 완성돼요.',
+          vi:'Nước dùng, thịt bò, bún và rau thơm đủ cả. 10 phút là có tô phở chuẩn vị.',
+          en:'Broth, beef, noodles and herbs in one — a proper bowl in 10 minutes.',
+          ja:'スープ、牛肉、麺、薬味がそろって10分で本格フォーに。',
+          zh:'汤底、牛肉、米粉与配菜一应俱全，10分钟就能吃到地道米粉。'} },
+  { id:'springroll', cat:'processed', price:89000, orig:0, hot:true, art:'roll', created:12,
+    name:{ko:'월남쌈 세트 (2인분)',vi:'Set bánh tráng cuốn (2 người)',en:'Fresh Spring Roll Set (serves 2)',ja:'生春巻きセット（2人前）',zh:'春卷套装（2人份）'},
+    unit:{ko:'1세트 (2인분)',vi:'1 bộ (2 người ăn)',en:'1 set (serves 2)',ja:'1セット（2人前）',zh:'1套（2人份）'},
+    origin:{ko:'베트남 호찌민시',vi:'TP. Hồ Chí Minh, Việt Nam',en:'Ho Chi Minh City, Vietnam',ja:'ベトナム・ホーチミン市',zh:'越南 胡志明市'},
+    desc:{ko:'라이스페이퍼와 채소, 새우, 느억쩜 소스가 함께 들어 있어요. 손님 초대 요리로도 좋아요.',
+          vi:'Bánh tráng, rau, tôm và nước chấm đầy đủ trong một set.',
+          en:'Rice paper, vegetables, shrimp and dipping sauce in one set.',
+          ja:'ライスペーパー、野菜、エビ、ヌクチャムがセットに。おもてなしにも。',
+          zh:'米纸、蔬菜、虾与蘸酱齐全，招待客人也合适。'} }
+];
+const P_BY_ID = {};
+PRODUCTS.forEach(p => P_BY_ID[p.id] = p);
+
+const PROMO_IDS = ['mango','brisket','phokit','coconut','shrimp'];
+const MAIN_IDS = ['morningglory','phokit','pork','basa'];
+
+const BANNERS = [
+  {tagKey:'promoTag', titleKey:'b1t', subKey:'b1s', cat:'veg', art:'greens'},
+  {tagKey:'coldBadge', titleKey:'b2t', subKey:'b2s', cat:'all', art:'box'},
+  {tagKey:'eventTag', titleKey:'b3t', subKey:'b3s', cat:'all', art:'banhmi'}
+];
+
+const POPULAR = {
+  ko:['망고','쌀국수 밀키트','고수','코코넛워터'],
+  vi:['Xoài','Bộ phở','Ngò rí','Nước dừa'],
+  en:['Mango','Pho kit','Cilantro','Coconut water'],
+  ja:['マンゴー','フォーキット','パクチー','ココナッツウォーター'],
+  zh:['芒果','牛肉粉套装','香菜','椰子水']
+};
+
+const EVENTS = [
+  {type:'event', title:{ko:'연말 감사 세일 · 12.20 ~ 12.31',vi:'Sale tri ân cuối năm · 20–31/12',en:'Year-end thank-you sale · Dec 20–31',ja:'年末感謝セール · 12/20〜12/31',zh:'年末感恩特惠 · 12/20~12/31'},
+   period:{ko:'기간: 2026.12.20 ~ 12.31',vi:'Thời gian: 20–31.12.2026',en:'Dec 20 – 31, 2026',ja:'期間：2026.12.20〜12.31',zh:'时间：2026.12.20~12.31'}},
+  {type:'notice', title:{ko:'연말연시 배송 일정 안내',vi:'Lịch giao hàng dịp cuối năm',en:'Holiday delivery schedule',ja:'年末年始の配送日程のお知らせ',zh:'年末年初配送安排公告'},
+   period:{ko:'공지: 2026.12.17',vi:'Thông báo: 17.12.2026',en:'Posted Dec 17, 2026',ja:'掲載：2026.12.17',zh:'发布：2026.12.17'}}
+];
+
+const MEMBER = {
+  id:'VF-1024',
+  name:{ko:'덩어리',vi:'Deongeori',en:'Deongeori',ja:'ドンオリ',zh:'德奥里'},
+  email:'deongeori@vinafresh.vn',
+  phone:'010-4436-0524'
+};
+const BASE_POINTS = 12450;
+
+const STORES = [
+  { name:{ko:'비나 후레시 안산 원곡점',vi:'Vina Fresh Ansan Wongok',en:'Vina Fresh Ansan Wongok',ja:'ビナフレッシュ安山ウォンゴク店',zh:'Vina Fresh 安山元谷店'},
+    addr:{ko:'경기도 안산시 단원구 원곡로 25',vi:'25 Wongok-ro, Danwon-gu, Ansan',en:'25 Wongok-ro, Danwon-gu, Ansan',ja:'京畿道安山市檀園区元谷路25',zh:'京畿道安山市檀园区元谷路25'},
+    hours:'08:00 – 21:00', tel:'031-000-1024' },
+  { name:{ko:'비나 후레시 안산 고잔점',vi:'Vina Fresh Ansan Gojan',en:'Vina Fresh Ansan Gojan',ja:'ビナフレッシュ安山コジャン店',zh:'Vina Fresh 安山古栈店'},
+    addr:{ko:'경기도 안산시 단원구 고잔로 12',vi:'12 Gojan-ro, Danwon-gu, Ansan',en:'12 Gojan-ro, Danwon-gu, Ansan',ja:'京畿道安山市檀園区古桟路12',zh:'京畿道安山市檀园区古栈路12'},
+    hours:'08:00 – 22:00', tel:'031-000-2087' }
+];
+
+const BANK = { name:{ko:'국민은행',vi:'Ngân hàng KB Kookmin',en:'KB Kookmin Bank',ja:'国民銀行',zh:'国民银行'},
+  acct:'123-456-789012', holder:{ko:'(주)비나후레시',vi:'Vina Fresh Co., Ltd',en:'Vina Fresh Co., Ltd',ja:'ビナフレッシュ株式会社',zh:'比娜鲜（株）'} };
+
+const COUPONS = [
+  { id:'welcome20000', code:'VINA20000', kind:'amount', value:20000, min:200000, valid:'2026.12.31',
+    title:{ko:'₫20,000 할인 쿠폰',vi:'Coupon giảm ₫20,000',en:'₫20,000 OFF coupon',ja:'₫20,000割引クーポン',zh:'₫20,000 优惠券'},
+    cond:{ko:'₫200,000 이상 구매 시',vi:'Cho đơn từ ₫200,000',en:'On orders over ₫200,000',ja:'₫200,000以上のお買い上げで',zh:'订单满 ₫200,000 可用'} },
+  { id:'fresh10', code:'FRESH10', kind:'percent', value:10, cap:30000, min:150000, valid:'2026.12.31',
+    title:{ko:'10% 할인 쿠폰',vi:'Coupon giảm 10%',en:'10% OFF coupon',ja:'10%割引クーポン',zh:'10% 折扣券'},
+    cond:{ko:'₫150,000 이상 · 최대 ₫30,000',vi:'Đơn từ ₫150,000 · tối đa ₫30,000',en:'Over ₫150,000 · up to ₫30,000',ja:'₫150,000以上・最大₫30,000',zh:'满 ₫150,000 · 最高 ₫30,000'} },
+  { id:'shipfree', code:'SHIPFREE', kind:'shipping', value:0, min:0, valid:'2026.12.31',
+    title:{ko:'배송비 무료 쿠폰',vi:'Coupon miễn phí giao hàng',en:'Free delivery coupon',ja:'送料無料クーポン',zh:'免配送费券'},
+    cond:{ko:'모든 주문 배송비 ₫0',vi:'Miễn phí giao hàng mọi đơn',en:'₫0 delivery on any order',ja:'すべてのご注文の送料が₫0',zh:'所有订单配送费 ₫0'} }
+];
+
+const BASE_TX = [
+  { id:'base-1', member:'VF-1024', type:'earn', points:4200, amount:420000, memo:'', ts:'2026-12-15T10:42:00+09:00' },
+  { id:'base-2', member:'VF-1024', type:'use', points:-1500, amount:1500, memo:'', ts:'2026-12-11T16:08:00+09:00' },
+  { id:'base-3', member:'VF-1024', type:'earn', points:9750, amount:975000, memo:'', ts:'2026-12-01T09:00:00+09:00' }
+];
+
+/* ---------- state ---------- */
+const S = {
+  view: '',
+  tab: 'home',
+  lang: (function(){ const v = get('vf.lang'); return TEXT[v] ? v : 'ko'; })(),
+  cat: 'all',
+  query: '',
+  sort: 'popular',
+  promoOnly: false,
+  detailId: null,
+  qty: 1,
+  pay: 'cod',
+  auth: sget('vf.auth') || '',
+  loginTab: 'login',
+  addrId: sget('vf.addr.sel') || '',
+  inqType: 'bulk',
+  lastOrder: ''
+};
+
+/* ---------- seed once (sample address / orders / inquiry) ---------- */
+function seedOnce(){
+  if(get('vf.seeded') === '1') return;
+  const a1 = { id:'A1', name:'덩어리', phone:'010-4436-0524', addr:'경기도 안산시 단원구 고잔로 12', detail:'101동 1002호', def:true };
+  const a2 = { id:'A2', name:'덩어리', phone:'010-4436-0524', addr:'경기도 안산시 시화공단 3바길 7', detail:'비나후레시 사무실', def:false };
+  set('vf.addr.A1', JSON.stringify(a1));
+  set('vf.addr.A2', JSON.stringify(a2));
+  set('vf.addr.default', 'A1');
+
+  const o1 = { id:'VF-20261216-091', member:'VF-1024', name:'덩어리', phone:'010-4436-0524',
+    address:'경기도 안산시 단원구 고잔로 12 101동 1002호', pay:'cod',
+    items:[ {id:'mango', name:P_BY_ID.mango.name, price:75000, qty:1},
+            {id:'cilantro', name:P_BY_ID.cilantro.name, price:8000, qty:2},
+            {id:'banhmi', name:P_BY_ID.banhmi.name, price:12000, qty:2} ],
+    subtotal:115000, delivery:25000, total:140000, status:'delivering', createdAt:'2026-12-16T11:24:00+09:00' };
+  const o2 = { id:'VF-20261201-014', member:'VF-1024', name:'덩어리', phone:'010-4436-0524',
+    address:'경기도 안산시 단원구 고잔로 12 101동 1002호', pay:'transfer',
+    items:[ {id:'phokit', name:P_BY_ID.phokit.name, price:95000, qty:1},
+            {id:'noodles', name:P_BY_ID.noodles.name, price:18000, qty:2} ],
+    subtotal:131000, delivery:25000, total:156000, status:'done', createdAt:'2026-12-01T09:40:00+09:00' };
+  set('vf.order.'+o1.id, JSON.stringify(o1));
+  set('vf.order.'+o2.id, JSON.stringify(o2));
+
+  const q1 = { id:'Q1', member:'VF-1024', type:'bulk', name:'덩어리', phone:'010-4436-0524',
+    body:'쌀국수 밀키트 30개 단체 주문 가능할까요? 12월 24일 오전에 받고 싶습니다.',
+    ts:'2026-12-10T14:02:00+09:00', status:'done' };
+  set('vf.inq.'+q1.id, JSON.stringify(q1));
+  set('vf.recent', JSON.stringify(['망고','쌀국수 밀키트']));
+  set('vf.seeded','1');
+}
+
+/* ---------- domain ---------- */
+function isGuest(){ return S.auth !== 'VF-1024'; }
+function memberName(){
+  const n = get('vf.name');
+  return n || L(MEMBER.name);
+}
+function cartMap(){
+  const m = {};
+  PRODUCTS.forEach(p => { const v = parseInt(get('vf.cart.'+p.id) || '0', 10); if(v > 0) m[p.id] = v; });
+  return m;
+}
+function cartCount(){ return Object.keys(cartMap()).reduce((a,k)=>a+cartMap()[k], 0); }
+function cartQty(id){ return parseInt(get('vf.cart.'+id) || '0', 10) || 0; }
+function setCartQty(id, q){
+  q = Math.max(0, Math.min(99, q));
+  if(q === 0) del('vf.cart.'+id); else set('vf.cart.'+id, q);
+}
+function cartLines(){
+  const m = cartMap();
+  return PRODUCTS.filter(p => m[p.id]).map(p => ({ p:p, q:m[p.id], line:p.price*m[p.id] }));
+}
+function subtotalOf(lines){ return lines.reduce((a,l)=>a+l.line, 0); }
+function freeShipLimit(){ return 300000; }
+function deliveryFor(subtotal, freeCoupon){
+  if(subtotal <= 0) return 0;
+  if(subtotal >= freeShipLimit()) return 0;
+  if(freeCoupon) return 0;
+  return 25000;
+}
+function wish(id){ return get('vf.wish.'+id) === '1'; }
+function toggleWish(id){ if(wish(id)) del('vf.wish.'+id); else set('vf.wish.'+id, '1'); }
+
+function addresses(){
+  return keysWith('vf.addr.').filter(k => k !== 'vf.addr.default').map(k => parse(get(k))).filter(a => a && a.id)
+    .sort((a,b)=> (a.id === get('vf.addr.default') ? -1 : b.id === get('vf.addr.default') ? 1 : 0));
+}
+function defaultAddress(){ return addresses()[0] || null; }
+function currentAddress(){
+  const list = addresses();
+  if(!list.length) return null;
+  if(S.addrId){ const hit = list.find(a => a.id === S.addrId); if(hit) return hit; }
+  const d = get('vf.addr.default');
+  return list.find(a => a.id === d) || list[0];
+}
+function saveAddress(a){
+  set('vf.addr.'+a.id, JSON.stringify(a));
+  if(a.def) set('vf.addr.default', a.id);
+  else if(!get('vf.addr.default')) set('vf.addr.default', a.id);
+}
+function deleteAddress(id){
+  del('vf.addr.'+id);
+  if(get('vf.addr.default') === id){
+    const rest = addresses();
+    if(rest.length) set('vf.addr.default', rest[0].id); else del('vf.addr.default');
+  }
+  if(S.addrId === id) S.addrId = '';
+}
+
+function orders(){
+  const list = keysWith('vf.order.').map(k => parse(get(k))).filter(o => o && o.id);
+  return list.sort((a,b)=> new Date(b.createdAt) - new Date(a.createdAt));
+}
+function myOrders(){ return orders().filter(o => o.member === (isGuest() ? 'guest' : MEMBER.id)); }
+function inquiries(){
+  return keysWith('vf.inq.').map(k => parse(get(k))).filter(q => q && q.id)
+    .sort((a,b)=> new Date(b.ts) - new Date(a.ts));
+}
+function myInquiries(){ return inquiries().filter(q => q.member === (isGuest() ? 'guest' : MEMBER.id)); }
+
+function memberTx(){
+  const stored = keysWith('vf.tx.').map(k => parse(get(k))).filter(x => x && x.member === MEMBER.id);
+  const base = BASE_TX.map(x => ({ ...x, base:true }));
+  return stored.concat(base).sort((a,b)=> new Date(b.ts) - new Date(a.ts));
+}
+function memberPoints(){
+  let sum = BASE_POINTS;
+  keysOfTx().forEach(x => { if(typeof x.points === 'number') sum += x.points; });
+  return sum;
+}
+function keysOfTx(){ return keysWith('vf.tx.').map(k => parse(get(k))).filter(x => x && x.member === MEMBER.id); }
+function addTx(type, points, amount, memo){
+  const id = 'T' + Date.now() + String(Math.floor(Math.random()*1000)).padStart(3,'0');
+  set('vf.tx.'+id, JSON.stringify({ id, member:MEMBER.id, type, points, amount:amount||0, memo:memo||'', ts:new Date().toISOString() }));
+}
+function couponUsed(id){ return get('vf.coupon.'+id+'.used') === '1'; }
+function canUseCoupon(c){ return !couponUsed(c.id); }
+function availableCouponCount(){ return COUPONS.filter(c => !couponUsed(c.id)).length; }
+
+/* ---------- toast / modal / clipboard ---------- */
+let toastTimer = null;
+function toast(msg, icon){
+  const el = document.getElementById('toast');
+  if(!el) return;
+  el.textContent = (icon ? icon + ' ' : '') + msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> el.classList.remove('show'), 2200);
+}
+function closeModal(){
+  const root = document.getElementById('modalRoot');
+  if(root) root.innerHTML = '';
+  document.body.style.overflow = '';
+}
+function openSheet(inner, opts){
+  const root = document.getElementById('modalRoot');
+  const o = opts || {};
+  root.innerHTML = '<div class="overlay'+(o.center?' center':'')+'"><div class="'+(o.center?'sheet mid':'sheet')+'" role="dialog" aria-modal="true">'
+    + (o.center ? '' : '<div class="grab"></div>') + inner + '</div></div>';
+  document.body.style.overflow = 'hidden';
+  const ov = root.querySelector('.overlay');
+  ov.addEventListener('click', e => { if(e.target === ov) closeModal(); });
+  return root.querySelector('.sheet');
+}
+function copyText(text, okMsg, srcEl){
+  let ok = false;
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    ok = document.execCommand('copy') === true;
+    ta.remove();
+  }catch(e){ ok = false; }
+  if(ok){ toast(okMsg || t('copied'), '📋'); return; }
+  if(srcEl){
+    try{
+      const node = srcEl.closest('.acctbox, .ccode') || srcEl.parentElement;
+      const target = node ? (node.querySelector('.no, .code') || node) : null;
+      if(target && window.getSelection && document.createRange){
+        const r = document.createRange(); r.selectNodeContents(target);
+        const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      }
+    }catch(e){}
+  }
+  toast(okMsg || t('copied'), '📋');
+}
+/* ---------- QR matrix (byte mode ECC M, payload VINAFRESH:MEMBER:<id>) ---------- */
+const QR = {"VF-1024": ["1111111001010110101111111", "1000001011001011001000001", "1011101000100110101011101", "1011101000010111101011101", "1011101011110011001011101", "1000001000000100001000001", "1111111010101010101111111", "0000000000110110000000000", "1010101000011010100010010", "0101010101010011111111111", "0010101110011100011100001", "0000000001010000000011110", "0111001011101001111010000", "0001110001011101010110100", "1001011000111010100111011", "0111000001101111010011110", "1000111010010011111111100", "0000000010010010100010000", "1111111001100100101010111", "1000001000010001100011110", "1011101010001001111111110", "1011101000011100001011010", "1011101011011011110111001", "1000001000101110101001011", "1111111011010010011000001"], "VF-2087": ["1111111000001110101111111", "1000001010110011001000001", "1011101000100110101011101", "1011101001111110101011101", "1011101010111011001011101", "1000001000100101101000001", "1111111010101010101111111", "0000000000100110000000000", "1010101000100011100010010", "0000100100111011011111111", "0001101110101101111100001", "0011000010111000100011110", "1111011100111000011010000", "0001000111011101010110100", "1001001001111010100111011", "0101110000101111010011110", "1011011001010011111111100", "0000000011010010100010000", "1111111000000100101010111", "1000001000010001100011110", "1011101010001001111111110", "1011101001011100001011010", "1011101011111011110111001", "1000001000101110101001011", "1111111010110010011000001"], "VF-3315": ["1111111001111110101111111", "1000001010100011001000001", "1011101001000110101011101", "1011101001010111101011101", "1011101010011010101011101", "1000001000010100101000001", "1111111010101010101111111", "0000000000110111000000000", "1010101001110010100010010", "0000000110110011011111111", "0010011110000101111100001", "0111010001010000000011110", "0101001100001000111010000", "0001010000011100010110100", "1011111000011010100111011", "0111110010101111010011110", "1011001101010011111111100", "0000000011010010100010000", "1111111000100100101010111", "1000001000110001100011110", "1011101011001001111111110", "1011101000111100001011010", "1011101011111011110111001", "1000001001001110101001011", "1111111011110010011000001"]};
+
+
+/* ---------- Icons ---------- */
+const ICONS = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+  cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.4 11.2h10.3l2.2-8H6"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  minus:'<path d="M5 12h14"/>',
+  close:'<path d="M6 6l12 12M18 6 6 18"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/>',
+  check:'<path d="m5 12 5 5 9-10"/>',
+  qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/>',
+  pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  leaf:'<path d="M5 19c0-8 5-14 14-14 0 9-5 14-14 14z"/><path d="M5 19c4-6 8-8 11-9"/>',
+  flame:'<path d="M12 3c1 3 4 4.5 4 8.5A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4-4.5c0-1.5.5-3 1.5-4 .3 1.2 1 2 2 2.2C11 7.5 11 5 12 3z"/><path d="M8 16.5A4.5 4.5 0 0 0 12 21a4.5 4.5 0 0 0 4-4.5"/>',
+  receipt:'<path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+  box:'<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/>',
+  bank:'<path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
+  cash:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.01M18 14.5v.01"/>',
+  scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/>',
+  shield:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/>',
+  gift:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
+  heart:'<path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.6c0 5-7 9.4-7 9.4z"/>',
+  snow:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/><path d="m9.5 4.5 2.5 3 2.5-3M9.5 19.5l2.5-3 2.5 3"/>',
+  truck:'<path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 10h4l3 3v3.5h-7z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+  globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.6 5.4 3.6 8.5S14.5 18.5 12 20.5c-2.5-2-3.6-5.4-3.6-8.5S9.5 6 12 3.5z"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1A2 2 0 1 1 4.2 17l.1-.1A1.7 1.7 0 0 0 3.1 14a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1A2 2 0 1 1 7 4.2l.1.1A1.7 1.7 0 0 0 10 3.1a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1A2 2 0 1 1 19.8 7l-.1.1A1.7 1.7 0 0 0 20.9 10a2 2 0 1 1 0 4 1.7 1.7 0 0 0-1.5 1z"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  right:'<path d="m9 6 6 6-6 6"/>',
+  sort:'<path d="M4 7h16M7 12h10M10 17h4"/>',
+  edit:'<path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="m14 6 4 4"/>',
+  home2:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+  info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>',
+  store:'<path d="M4 9h16l-1 11H5z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/>',
+  card:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/>'
+};
+
+/* ---------- Product artwork (inline SVG) ---------- */
+function artSVGraw(kind){
+  switch(kind){
+    case 'mango': return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="vf-mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE066"/><stop offset="1" stop-color="#FF9A2E"/></linearGradient></defs><g transform="rotate(-18 60 66)"><ellipse cx="60" cy="67" rx="42" ry="29" fill="url(#vf-mg)"/><ellipse cx="46" cy="55" rx="19" ry="8" fill="#fff" opacity=".3"/><path d="M60 38c0-10 8-17 20-18-2 11-8 17-20 18z" fill="#4FA845"/><path d="M60 38c0-8-4-14-12-17 0 9 4 15 12 17z" fill="#7ECB62"/><path d="M60 37v10" stroke="#8A5A2B" stroke-width="3.2" stroke-linecap="round"/></g><circle cx="99" cy="94" r="4" fill="#FFD34D" opacity=".7"/><circle cx="20" cy="86" r="3" fill="#FFB65C" opacity=".7"/></svg>`;
+    case 'greens': return `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#3E9A4B" stroke-width="4" fill="none" stroke-linecap="round"><path d="M60 106 C56 84 44 64 34 40"/><path d="M60 106 C60 82 60 56 60 28"/><path d="M60 106 C64 84 76 64 86 40"/></g><ellipse cx="28" cy="32" rx="19" ry="9" transform="rotate(-42 28 32)" fill="#55B35D"/><ellipse cx="42" cy="24" rx="15" ry="7.5" transform="rotate(-18 42 24)" fill="#7BD07C"/><ellipse cx="60" cy="20" rx="17" ry="8.5" transform="rotate(-4 60 20)" fill="#5BBE63"/><ellipse cx="74" cy="28" rx="15" ry="7.5" transform="rotate(24 74 28)" fill="#7BD07C"/><ellipse cx="92" cy="33" rx="19" ry="9" transform="rotate(42 92 33)" fill="#4FA845"/><ellipse cx="36" cy="58" rx="15" ry="7" transform="rotate(-56 36 58)" fill="#6AC56E"/><ellipse cx="84" cy="58" rx="15" ry="7" transform="rotate(56 84 58)" fill="#6AC56E"/><rect x="47" y="94" width="26" height="12" rx="5" fill="#FFF7E4" stroke="#D9E6CC" stroke-width="2"/><path d="M53 97v6M67 97v6" stroke="#D9E6CC" stroke-width="2"/></svg>`;
+    case 'noodles': return `<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="53" rx="33" ry="15" fill="#FBF6E4"/><g fill="none" stroke="#E8DDBA" stroke-width="3" stroke-linecap="round"><path d="M33 51 C42 36 54 45 60 38 C67 32 78 45 87 51"/><path d="M38 57 C46 44 56 56 64 46 C72 38 80 52 84 58"/><path d="M44 61 C52 50 64 62 74 52"/><path d="M52 42 C58 34 70 40 70 50"/></g><path d="M16 58 C20 96 100 96 104 58 Z" fill="#EAF2E8" stroke="#C9D9C8" stroke-width="3"/><path d="M16 58h88" stroke="#C9D9C8" stroke-width="4" stroke-linecap="round"/><path d="M24 70 C30 82 42 86 50 88" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/><path d="M78 64c4-6 12-6 14 2-5 4-11 3-14-2z" fill="#5BBE63"/></svg>`;
+    case 'beef': return `<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="86" rx="46" ry="11" fill="#fff" opacity=".75"/><ellipse cx="60" cy="84" rx="40" ry="8" fill="#E6DCCB" opacity=".55"/><defs><linearGradient id="vf-bf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE6A5D"/><stop offset="1" stop-color="#C63F3A"/></linearGradient></defs><g transform="rotate(-10 60 64)"><rect x="22" y="66" width="76" height="25" rx="12.5" fill="url(#vf-bf)"/><path d="M30 78c8-6 14 5 22 0s14 4 22-1 12 2 16-2" stroke="#FFD6CC" stroke-width="3" fill="none" stroke-linecap="round"/></g><g transform="rotate(-10 60 58)"><rect x="26" y="48" width="76" height="25" rx="12.5" fill="url(#vf-bf)"/><path d="M34 60c8-6 14 5 22 0s14 4 22-1 12 2 16-2" stroke="#FFD6CC" stroke-width="3" fill="none" stroke-linecap="round"/></g><g transform="rotate(-10 60 52)"><rect x="30" y="29" width="70" height="24" rx="12" fill="url(#vf-bf)"/><path d="M38 41c7-6 13 5 21 0s13 4 21-1 9 2 12-2" stroke="#FFD6CC" stroke-width="3" fill="none" stroke-linecap="round"/></g><circle cx="96" cy="24" r="4" fill="#7ECB62"/><circle cx="88" cy="18" r="3" fill="#7ECB62"/></svg>`;
+    case 'bottle': return `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="49" y="12" width="22" height="13" rx="4" fill="#3B7A3F"/><path d="M51 25h18l3 13c8 6 11 15 11 25v29c0 6-4 10-10 10H47c-6 0-10-4-10-10V63c0-10 3-19 11-25z" fill="#C97B25"/><path d="M53 30c2 4 2 9 2 12" stroke="#E7A455" stroke-width="3" stroke-linecap="round" opacity=".8"/><rect x="37" y="62" width="46" height="34" rx="5" fill="#FFF6DE"/><rect x="41" y="67" width="38" height="3" rx="1.5" fill="#2E8B47"/><path d="M50 82c5-6 14-6 19 0-5 6-14 6-19 0z" fill="#2E8B47"/><circle cx="66" cy="79.5" r="1.4" fill="#FFF6DE"/><rect x="58" y="76" width="3" height="7" rx="1.5" fill="#2E8B47"/><rect x="41" y="90" width="24" height="2.5" rx="1.2" fill="#C9D6BE"/></svg>`;
+    case 'coconut': return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="vf-cc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CCB63"/><stop offset="1" stop-color="#5F9B3F"/></linearGradient></defs><rect x="66" y="8" width="7" height="42" rx="3.5" transform="rotate(24 69 29)" fill="#E9573F"/><circle cx="60" cy="70" r="38" fill="url(#vf-cc)"/><ellipse cx="60" cy="37" rx="21" ry="8" fill="#F5F8EA" stroke="#4E8A33" stroke-width="2.5"/><ellipse cx="60" cy="37" rx="13" ry="4.5" fill="#E3EED3"/><path d="M36 62c2-10 9-17 17-20" stroke="#D6EFA2" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".75"/><circle cx="60" cy="70" r="38" fill="none" stroke="#4E8A33" stroke-width="2.5" opacity=".35"/></svg>`;
+    case 'banhmi': return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="vf-br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5BE66"/><stop offset="1" stop-color="#D58B33"/></linearGradient></defs><g transform="rotate(-28 60 60)"><rect x="12" y="46" width="96" height="34" rx="17" fill="url(#vf-br)"/><path d="M28 46c2 10 4 22 0 34M44 46c2 10 4 22 0 34M60 46c2 10 4 22 0 34M76 46c2 10 4 22 0 34M92 46c2 10 4 22 0 34" stroke="#C57C29" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/><path d="M12 60h96" stroke="#E9A64F" stroke-width="2" opacity=".7"/><path d="M14 63c-6-4-10 0-8 6 6 4 12 4 18 2z" fill="#5BBE63"/><path d="M14 68c-6 1-8 5-5 8 5 1 10-1 14-4z" fill="#49A852"/><path d="M16 62c-4-5-1-9 4-9 4 4 5 8 3 12z" fill="#E9584E"/><path d="M10 66c-4 2-6 6-4 9 4 0 8-2 10-5z" fill="#FFF7E0"/></g><circle cx="98" cy="94" r="3.5" fill="#F2B33D" opacity=".8"/><circle cx="22" cy="26" r="3" fill="#7ECB62" opacity=".8"/></svg>`;
+    case 'herb': return `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#4C9A4E" stroke-width="4" fill="none" stroke-linecap="round"><path d="M56 102 C54 82 46 62 40 42"/><path d="M60 102 C60 80 60 58 60 34"/><path d="M64 102 C66 82 74 62 80 42"/></g><g fill="#55B35D"><circle cx="34" cy="34" r="11"/><circle cx="46" cy="26" r="10"/><circle cx="28" cy="44" r="8"/></g><g fill="#7BD07C"><circle cx="60" cy="24" r="12"/><circle cx="49" cy="32" r="8"/><circle cx="71" cy="32" r="8"/></g><g fill="#49A852"><circle cx="86" cy="34" r="11"/><circle cx="74" cy="26" r="10"/><circle cx="92" cy="44" r="8"/></g><path d="M38 44l10-4M74 44l10-4" stroke="#3B8240" stroke-width="2.5" stroke-linecap="round"/><rect x="49" y="90" width="22" height="11" rx="4" fill="#F2DEB8" stroke="#D9BF8C" stroke-width="2"/></svg>`;
+    case 'pho': return `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#B9C9BA" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".85"><path d="M46 26c-4-5 4-8 0-14"/><path d="M60 22c-4-5 4-8 0-14"/><path d="M74 26c-4-5 4-8 0-14"/></g><path d="M14 60 C18 98 102 98 106 60 Z" fill="#F4F8F1" stroke="#C8DAC8" stroke-width="3"/><ellipse cx="60" cy="60" rx="45" ry="12" fill="#D8964A"/><ellipse cx="60" cy="59" rx="39" ry="9" fill="#E3A85B"/><g fill="none" stroke="#FBF6E6" stroke-width="4" stroke-linecap="round"><path d="M28 58 C40 50 48 64 60 55 C70 48 78 62 92 57"/><path d="M34 64 C46 56 58 68 70 60 C80 54 86 62 90 62"/><path d="M44 52 C52 46 64 52 74 48"/></g><g transform="rotate(-14 56 58)"><rect x="44" y="52" width="24" height="11" rx="5" fill="#E46A5E"/><path d="M48 57c5-3 9 2 14 0" stroke="#FFD6CC" stroke-width="2" fill="none"/></g><circle cx="80" cy="63" r="3" fill="#5BBE63"/><circle cx="86" cy="58" r="2.2" fill="#7BD07C"/><path d="M32 66c5-3 9-3 13 0-4 3-9 3-13 0z" fill="#4FA845"/></svg>`;
+    case 'roll': return `<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-12 42 66)"><rect x="28" y="28" width="28" height="66" rx="14" fill="#F8F4E4" stroke="#E3D7B5" stroke-width="2.5"/><rect x="32" y="44" width="20" height="10" rx="5" fill="#E46A5E" opacity=".8"/><path d="M32 60c6-4 12 4 20 0" stroke="#5BBE63" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="38" cy="50" r="2.5" fill="#fff" opacity=".7"/><path d="M33 82c5-3 11-3 17 0" stroke="#7BD07C" stroke-width="4" fill="none" stroke-linecap="round"/></g><g transform="rotate(8 72 68)"><rect x="58" y="34" width="28" height="64" rx="14" fill="#F8F4E4" stroke="#E3D7B5" stroke-width="2.5"/><rect x="62" y="50" width="20" height="10" rx="5" fill="#E46A5E" opacity=".8"/><path d="M62 66c6-4 12 4 20 0" stroke="#5BBE63" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="68" cy="56" r="2.5" fill="#fff" opacity=".7"/><path d="M63 88c5-3 11-3 17 0" stroke="#7BD07C" stroke-width="4" fill="none" stroke-linecap="round"/></g><circle cx="94" cy="96" r="15" fill="#F4F8F1" stroke="#C8DAC8" stroke-width="2.5"/><circle cx="94" cy="96" r="10" fill="#D8964A"/><path d="M88 94c4-3 8-3 12 0" stroke="#F2C98F" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
+    case 'dragon': return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="vf-dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F45C8A"/><stop offset="1" stop-color="#C42E63"/></linearGradient></defs><g transform="rotate(-12 60 64)"><ellipse cx="60" cy="64" rx="30" ry="42" fill="url(#vf-dg)"/><g fill="#7ECB62"><path d="M38 40c-8-4-12 2-9 8 5 3 9 1 11-3z"/><path d="M82 40c8-4 12 2 9 8-5 3-9 1-11-3z"/><path d="M36 62c-9-2-12 5-8 10 5 1 9-2 10-6z"/><path d="M84 62c9-2 12 5 8 10-5 1-9-2-10-6z"/><path d="M40 86c-8 2-9 9-4 12 5 0 8-4 8-8z"/><path d="M80 86c8 2 9 9 4 12-5 0-8-4-8-8z"/></g><ellipse cx="50" cy="52" rx="7" ry="12" fill="#FFD3E1" opacity=".45"/></g><circle cx="98" cy="96" r="3.5" fill="#F45C8A" opacity=".6"/><circle cx="22" cy="30" r="3" fill="#7ECB62" opacity=".7"/></svg>`;
+    case 'lime': return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="vf-lm" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C4E36A"/><stop offset="1" stop-color="#6FAE38"/></radialGradient></defs><circle cx="46" cy="72" r="27" fill="url(#vf-lm)"/><circle cx="78" cy="60" r="22" fill="url(#vf-lm)"/><circle cx="68" cy="90" r="18" fill="url(#vf-lm)"/><circle cx="40" cy="64" r="7" fill="#EAF7C0" opacity=".45"/><path d="M74 40c2-8 10-13 20-13-1 10-8 16-20 13z" fill="#3E9A4B"/><path d="M74 40c-1-7-6-11-13-13 1 8 5 12 13 13z" fill="#5BBE63"/><path d="M74 41v6" stroke="#7A5A2B" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="102" r="3" fill="#9FD45B" opacity=".8"/><circle cx="100" cy="96" r="2.5" fill="#9FD45B" opacity=".8"/></svg>`;
+    case 'bokchoy': return `<svg viewBox="0 0 120 120" aria-hidden="true"><g><path d="M44 104c-6-14-6-30 2-44 4 12 3 30-2 44z" fill="#E9F3E3" stroke="#C9DCC0" stroke-width="1.5"/><path d="M60 106c-6-18-6-38 2-56 6 18 5 40-2 56z" fill="#F2F8EC" stroke="#C9DCC0" stroke-width="1.5"/><path d="M76 104c-6-14-6-30 2-44 4 12 3 30-2 44z" fill="#E9F3E3" stroke="#C9DCC0" stroke-width="1.5"/><path d="M44 62c-12-6-22-2-24 10 8 8 20 6 26-2z" fill="#4FA845"/><path d="M60 52c-14-10-28-6-30 8 10 10 25 8 31-2z" fill="#5BBE63"/><path d="M62 50c14-10 27-5 28 9-11 10-25 7-30-3z" fill="#55B35D"/><path d="M76 62c12-6 22-2 24 10-8 8-20 6-26-2z" fill="#4FA845"/><rect x="45" y="100" width="34" height="9" rx="4" fill="#F2DEB8" stroke="#D9BF8C" stroke-width="2"/></g></svg>`;
+    case 'pork': return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="vf-pk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7B7B0"/><stop offset="1" stop-color="#E2837C"/></linearGradient></defs><ellipse cx="60" cy="90" rx="44" ry="10" fill="#fff" opacity=".7"/><g transform="rotate(-8 60 66)"><rect x="20" y="62" width="80" height="22" rx="11" fill="url(#vf-pk)"/><path d="M28 73c9-5 15 4 24 0s15 3 23-1 13 2 17-2" stroke="#FFF0EC" stroke-width="3" fill="none" stroke-linecap="round"/></g><g transform="rotate(-8 60 52)"><rect x="24" y="40" width="78" height="22" rx="11" fill="url(#vf-pk)"/><path d="M32 51c9-5 15 4 24 0s15 3 23-1 12 2 16-2" stroke="#FFF0EC" stroke-width="3" fill="none" stroke-linecap="round"/></g><g transform="rotate(-8 60 40)"><rect x="30" y="20" width="70" height="21" rx="10.5" fill="url(#vf-pk)"/><path d="M37 31c8-5 14 4 22 0s14 3 21-1 10 2 13-2" stroke="#FFF0EC" stroke-width="3" fill="none" stroke-linecap="round"/></g><circle cx="98" cy="100" r="3.5" fill="#7ECB62" opacity=".7"/></svg>`;
+    case 'shrimp': return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="vf-sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB08A"/><stop offset="1" stop-color="#E4633F"/></linearGradient></defs><g transform="rotate(-14 60 62)"><path d="M30 34c30-10 58 4 62 30 3 22-12 34-30 34-16 0-26-10-26-20 0-11 9-18 18-18 8 0 13 5 13 11 0 5-4 9-9 9-4 0-7-3-7-6" fill="none" stroke="url(#vf-sh)" stroke-width="15" stroke-linecap="round"/><path d="M30 34c30-10 58 4 62 30 3 22-12 34-30 34-16 0-26-10-26-20 0-11 9-18 18-18 8 0 13 5 13 11 0 5-4 9-9 9" fill="none" stroke="#FFD9C6" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M28 30c-6-6-4-14 4-16 2 7 0 12-4 16z" fill="#F2A98A"/><path d="M22 40c-7-2-11-8-8-14 5 3 8 8 8 14z" fill="#F2A98A"/></g><circle cx="98" cy="98" r="3" fill="#9FD45B" opacity=".7"/></svg>`;
+    case 'fish': return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="vf-fs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE6E6"/><stop offset="1" stop-color="#9BC2C4"/></linearGradient></defs><g transform="rotate(-10 60 60)"><path d="M20 62c14-20 40-26 58-14 6 4 10 9 12 14-2 5-6 10-12 14-18 12-44 6-58-14z" fill="url(#vf-fs)"/><path d="M90 62l18-14v28z" fill="#8FB6B8"/><path d="M34 52c8-6 18-8 28-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/><circle cx="42" cy="60" r="3.4" fill="#3D5C5C"/><path d="M52 74c8 2 14 2 20-1" stroke="#7FA6A8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 40c3-6 8-9 14-9-1 6-5 10-12 11" fill="#5BBE63"/></g><circle cx="100" cy="96" r="3" fill="#9FD45B" opacity=".7"/></svg>`;
+    case 'box': return `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="24" y="38" width="72" height="56" rx="6" fill="#E2EBE3" stroke="#B9CDBE" stroke-width="2"/><path d="M24 52h72" stroke="#B9CDBE" stroke-width="2"/><rect x="52" y="38" width="16" height="56" fill="#F4F8F1" opacity=".9"/><path d="M60 30c0-6 5-10 11-11-1 6-5 10-11 11z" fill="#4FA845"/><path d="M60 30c0-5-4-9-9-10 1 6 4 9 9 10z" fill="#7BD07C"/><rect x="32" y="62" width="16" height="3" rx="1.5" fill="#B9CDBE"/><rect x="72" y="62" width="16" height="3" rx="1.5" fill="#B9CDBE"/></svg>`;
+    case 'cold': return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="34" fill="#E2EBE3"/><g stroke="#4E8A66" stroke-width="3.6" stroke-linecap="round"><path d="M60 34v52M38 47l44 26M82 47L38 73"/><path d="M60 34l-7 8M60 34l7 8M60 86l-7-8M60 86l7-8"/></g></svg>`;
+    default: return '';
+  }
+}
+
+/* ---------- member QR as SVG ---------- */
+function qrSVG(id){
+  const m = QR[id];
+  if(!m) return '';
+  const n = m.length, pad = 2, size = n + pad * 2;
+  let rects = '';
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++) if(m[y][x] === '1') rects += '<rect x="'+(x+pad)+'" y="'+(y+pad)+'" width="1.02" height="1.02"/>';
+  return '<svg class="qrsvg" viewBox="0 0 '+size+' '+size+'" shape-rendering="crispEdges" role="img" aria-label="QR '+esc(id)+'"><rect width="'+size+'" height="'+size+'" fill="#fff"/><g fill="#101810">'+rects+'</g></svg>';
+}
+
+/* unique gradient ids per rendered copy */
+let __artSeq = 0;
+function artSVG(kind){
+  const raw = artSVGraw(kind);
+  __artSeq++;
+  return raw.replace(/id="vf-/g, 'id="vf' + __artSeq + '-').replace(/url\(#vf-/g, 'url(#vf' + __artSeq + '-');
+}
+/* ============================================================
+   Views
+   ============================================================ */
+
+const SORTS = [['popular','sortPopular'],['low','sortLow'],['high','sortHigh'],['new','sortNew']];
+
+function langLabel(){
+  const hit = LANGS.find(l => l[0] === S.lang);
+  return hit ? hit[1] : '한국어';
+}
+function sortLabel(){
+  const hit = SORTS.find(s => s[0] === S.sort);
+  return t(hit ? hit[1] : 'sortPopular');
+}
+function catLabel(cat){
+  const key = { all:'cat_all', veg:'cat_veg', fruit:'cat_fruit', meat:'cat_meat', seafood:'cat_seafood', processed:'cat_processed' }[cat] || 'cat_all';
+  return t(key);
+}
+function catGlyph(cat, size){
+  const s = size || 26;
+  const shapes = {
+    veg:'<path d="M12 21c0-7 4.6-12 15-12 0 8-4.6 12-15 12z"/><path d="M12 21c3.4-5.6 7.6-8.4 10.6-9.2"/>',
+    fruit:'<circle cx="12" cy="14" r="7"/><path d="M12 7c0-2 1.6-3.4 4-3.6-.2 2.4-1.6 3.6-4 3.6z"/>',
+    meat:'<path d="M6 8.5A4.5 4.5 0 0 1 10.5 4h3A6.5 6.5 0 0 1 20 10.5v3A6.5 6.5 0 0 1 13.5 20h-3A4.5 4.5 0 0 1 6 15.5z"/><path d="M10 12h4"/>',
+    seafood:'<path d="M3 12c3.2-4.4 8-6 12-3.6 1.6.9 2.6 2.3 3 3.6-.4 1.3-1.4 2.7-3 3.6C11 18 6.2 16.4 3 12z"/><path d="M18 12l3-2.6v5.2z"/><circle cx="8" cy="11" r=".8" fill="currentColor" stroke="none"/>',
+    processed:'<path d="M5 8h14v11H5z"/><path d="M8 8V5.5h8V8"/>',
+    all:'<path d="M4 7h16M4 12h16M4 17h16"/>'
+  };
+  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(shapes[cat]||shapes.all)+'</svg>';
+}
+
+function subHead(title, right){
+  return '<div class="hdr">'
+    + '<button class="iconbtn" data-act="back" aria-label="'+esc(t('back'))+'">'+ico('back',22)+'</button>'
+    + '<div class="grow"><h1>'+esc(title)+'</h1></div>'
+    + (right || '<span style="width:38px;flex:0 0 38px"></span>')
+    + '</div>';
+}
+
+/* ---------- welcome ---------- */
+function vWelcome(){
+  const feat = (icon, label) => '<div class="wfeat"><span class="ic">'+ico(icon,18)+'</span>'+esc(label)+'</div>';
+  return '<div class="welcome">'
+    + '<div class="wlangs">'
+    + LANGS.map(l => '<button class="wlang '+(S.lang===l[0]?'on':'')+'" data-act="setLang" data-lang="'+l[0]+'">'+esc(l[1])+'</button>').join('')
+    + '</div>'
+    + '<div class="wmid">'
+    +   '<div class="wmark">'+leaf(34)+'</div>'
+    +   '<div class="wbrand">Vina Fresh</div>'
+    +   '<div class="wsub">'+esc(t('welcomeSub'))+'</div>'
+    +   '<div class="wtag">'+esc(t('welcomeTag'))+'</div>'
+    +   '<div class="wfeats">'
+    +      feat('leaf', t('feat1')) + feat('snow', t('feat2')) + feat('pin', t('feat3'))
+    +   '</div>'
+    + '</div>'
+    + '<div class="wbtns">'
+    +   '<button class="btn block" data-act="goLogin">'+esc(t('start'))+'</button>'
+    +   '<button class="wbrowse" data-act="browse">'+esc(t('browse'))+'</button>'
+    + '</div>'
+    + '</div>';
+}
+
+/* ---------- login ---------- */
+function vLogin(){
+  const isLogin = S.loginTab !== 'signup';
+  const social = (kind, label, cls, extra) => '<button class="social '+(cls||'')+'" data-act="social" data-k="'+kind+'">'+extra+esc(label)+'</button>';
+  return '<div class="login">'
+    + '<div class="top">'
+    +   '<button class="iconbtn" data-act="back" aria-label="'+esc(t('back'))+'">'+ico('back',22)+'</button>'
+    +   '<button class="langpill" data-act="langSheet">'+esc(langLabel())+ico('down',13)+'</button>'
+    + '</div>'
+    + '<h1>'+esc(t('lTitle'))+'</h1>'
+    + '<p class="sub">'+esc(t('lSub'))+'</p>'
+    + '<div class="seg">'
+    +   '<button class="'+(isLogin?'on':'')+'" data-act="loginTab" data-tab="login">'+esc(t('tabLogin'))+'</button>'
+    +   '<button class="'+(!isLogin?'on':'')+'" data-act="loginTab" data-tab="signup">'+esc(t('tabSignup'))+'</button>'
+    + '</div>'
+    + '<div class="socials">'
+    +   social('google', t('google'), '', '<span class="gicon">G</span>')
+    +   social('apple', t('apple'), 'apple', '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3.1-2.5.6-.9.9-1.4 1.3-2.4-3.4-1.3-2.5-5.4-2.5-4.4zM14 4.6c.7-.9 1.2-2.1 1-3.3-1.1.1-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.2.1 2.4-.6 3.1-1.5z"/></svg>')
+    +   social('kakao', t('kakao'), 'soon', '<span class="soonbadge">'+esc(t('soon'))+'</span>')
+    +   social('zalo', t('zalo'), 'soon', '<span class="soonbadge">'+esc(t('soon'))+'</span>')
+    + '</div>'
+    + '<div class="divider">'+esc(t('orEmail'))+'</div>'
+    + (isLogin ? loginForm() : signupForm())
+    + '<div class="foot">'
+    +   '<button class="link" data-act="forgot">'+esc(t('forgot'))+'</button>'
+    +   '<button class="link" data-act="browse">'+esc(t('browse'))+'</button>'
+    + '</div>'
+    + '</div>';
+}
+function loginForm(){
+  return '<div class="form">'
+    + '<div class="field"><label for="liId">'+esc(t('idLabel'))+'</label><input class="input" id="liId" type="text" inputmode="email" autocomplete="username" placeholder="'+esc(t('idPh'))+'"></div>'
+    + '<div class="field"><label for="liPw">'+esc(t('pwLabel'))+'</label><input class="input" id="liPw" type="password" autocomplete="current-password" placeholder="'+esc(t('pwPh'))+'"></div>'
+    + '<div class="err" id="loginErr"></div>'
+    + '<button class="btn primary block" style="margin-top:6px" data-act="doLogin">'+esc(t('loginBtn'))+'</button>'
+    + '<div class="demo-note">'+esc(t('demoHint'))+'</div>'
+    + '</div>';
+}
+function signupForm(){
+  return '<div class="form">'
+    + '<div class="field"><label for="siName">'+esc(t('signupName'))+'</label><input class="input" id="siName" type="text" autocomplete="name" placeholder="'+esc(t('signupNamePh'))+'"></div>'
+    + '<div class="field"><label for="siId">'+esc(t('idLabel'))+'</label><input class="input" id="siId" type="text" inputmode="email" autocomplete="username" placeholder="'+esc(t('idPh'))+'"></div>'
+    + '<div class="field"><label for="siPw">'+esc(t('pwLabel'))+'</label><input class="input" id="siPw" type="password" autocomplete="new-password" placeholder="'+esc(t('pwPh'))+'"></div>'
+    + '<label class="check" style="margin:4px 0 12px"><input type="checkbox" id="siAgree">'+esc(t('agree'))+'</label>'
+    + '<div class="err" id="loginErr"></div>'
+    + '<button class="btn primary block" data-act="doSignup">'+esc(t('signupBtn'))+'</button>'
+    + '<div class="demo-note">'+esc(t('demoHint'))+'</div>'
+    + '</div>';
+}
+
+/* ---------- home ---------- */
+function vHome(){
+  const promo = PROMO_IDS.map(id => P_BY_ID[id]).filter(Boolean);
+  return '<div class="hdr">'
+    + '<div class="brand"><span class="mark">'+leaf(18)+'</span><b>Vina Fresh</b></div>'
+    + '<button class="langpill" data-act="langSheet">'+esc(langLabel())+ico('down',13)+'</button>'
+    + '</div>'
+    + '<div class="pad">'
+    +   '<button class="searchbox" style="width:100%" data-act="goSearch">'
+    +     ico('search',18) + '<span style="flex:1;min-width:0;text-align:left;font-size:14.5px;color:var(--muted-2)">'+esc(t('searchPh'))+'</span>'
+    +   '</button>'
+    +   vBanners()
+    +   vChips('home')
+    +   '<div class="sec"><h2>'+esc(t('promoTitle'))+'</h2><button class="link" data-act="promoMore">'+esc(t('more'))+'</button></div>'
+    +   '<div class="strip">'+promo.map(pCard).join('')+'</div>'
+    +   '<div class="sec"><h2>'+esc(t('mainTitle'))+'</h2></div>'
+    +   '<div class="list-prods">'+MAIN_IDS.map(id => P_BY_ID[id]).filter(Boolean).map(mCard).join('')+'</div>'
+    +   '<div class="sec"><h2>'+esc(t('eventsTitle'))+'</h2></div>'
+    +   '<div>'+EVENTS.map(e => '<div class="ecard '+(e.type==='event'?'mint':'')+'">'
+    +       '<span class="etag">'+esc(e.type==='event'?t('eventTag'):t('noticeTag'))+'</span>'
+    +       '<h4>'+esc(L(e.title))+'</h4>'
+    +       '<span class="date">'+esc(L(e.period))+'</span>'
+    +     '</div>').join('')+'</div>'
+    +   '<div style="height:8px"></div>'
+    + '</div>';
+}
+function vBanners(){
+  return '<div class="banners">'
+    + '<div class="btrack" id="btrack">'
+    + BANNERS.map((b,i) => '<button class="bcard" data-act="banner" data-i="'+i+'" data-cat="'+b.cat+'">'
+        + '<span class="tag">'+esc(t(b.tagKey))+'</span>'
+        + '<span class="btitle">'+esc(t(b.titleKey))+'</span>'
+        + '<span class="bsub">'+esc(t(b.subKey))+'</span>'
+        + '<span class="bart">'+artSVG(b.art)+'</span>'
+      + '</button>').join('')
+    + '</div>'
+    + '<div class="bdots">'+BANNERS.map((b,i)=>'<i class="'+(i===0?'on':'')+'" data-act="bannerDot" data-i="'+i+'"></i>').join('')+'</div>'
+    + '</div>';
+}
+function vChips(mode){
+  return '<div class="chips">'+CATS.map(c =>
+    '<button class="chip '+(S.cat===c?'on':'')+'" data-act="cat" data-mode="'+(mode||'')+'" data-cat="'+c+'">'+esc(catLabel(c))+'</button>').join('')+'</div>';
+}
+function pCard(p){
+  const pct = pctOff(p);
+  return '<button class="pcard" data-act="openProduct" data-id="'+p.id+'">'
+    + '<span class="pthumb">'+artSVG(p.art)+'</span>'
+    + '<span class="pname">'+esc(L(p.name))+'</span>'
+    + '<span class="prow">'+(pct?'<span class="pct">'+pct+'%</span>':'')+'<span class="pval num">'+money(p.price)+'</span></span>'
+    + '</button>';
+}
+function mCard(p){
+  const pct = pctOff(p);
+  return '<button class="pitem" data-act="openProduct" data-id="'+p.id+'">'
+    + '<span class="pthumb">'+artSVG(p.art)+'</span>'
+    + '<span class="meta">'
+    +   '<span class="pcat">'+esc(catLabel(p.cat))+'</span>'
+    +   '<span class="pname">'+esc(L(p.name))+'</span>'
+    +   '<span class="prow">'+(pct?'<span class="pct">'+pct+'%</span>':'')+'<span class="pval num">'+money(p.price)+'</span></span>'
+    + '</span>'
+    + '</button>';
+}
+function gCard(p){
+  const pct = pctOff(p);
+  const q = cartQty(p.id);
+  return '<div class="gcard" data-act="openProduct" data-id="'+p.id+'">'
+    + '<span class="pthumb">'+artSVG(p.art)+'</span>'
+    + '<div class="pname">'+esc(L(p.name))+'</div>'
+    + '<div class="row">'
+    +   '<div class="prow" style="margin:0">'+(pct?'<span class="pct">'+pct+'%</span>':'')+'<span class="pval num">'+money(p.price)+'</span></div>'
+    +   '<button class="addbtn '+(q?'has':'')+'" data-act="quickAdd" data-id="'+p.id+'" aria-label="'+esc(t('addCart'))+'">'+(q?'<span class="num">'+q+'</span>':ico('plus',16))+'</button>'
+    + '</div>'
+    + '</div>';
+}
+
+/* ---------- search ---------- */
+function recentTerms(){
+  const v = parse(get('vf.recent'));
+  return Array.isArray(v) ? v.filter(x => typeof x === 'string') : [];
+}
+function addRecent(q){
+  if(!q) return;
+  const list = [q].concat(recentTerms().filter(x => x !== q)).slice(0,8);
+  set('vf.recent', JSON.stringify(list));
+}
+function vSearch(){
+  const recents = recentTerms();
+  const pop = POPULAR[S.lang] || POPULAR.ko;
+  return '<div class="hdr">'
+    + '<button class="iconbtn" data-act="back" aria-label="'+esc(t('back'))+'">'+ico('back',22)+'</button>'
+    + '<div class="grow"><div class="searchbox focus">'
+    +   ico('search',18)
+    +   '<input id="qInput" type="search" enterkeyhint="search" value="'+esc(S.query)+'" placeholder="'+esc(t('searchPh'))+'" autocomplete="off">'
+    + '</div></div>'
+    + '</div>'
+    + '<div class="pad">'
+    +   '<div class="sec" style="margin-top:16px"><h2>'+esc(t('recent'))+'</h2>'
+    +     (recents.length ? '<button class="tiny muted" data-act="clearRecent">'+esc(t('clearAll'))+'</button>' : '')
+    +   '</div>'
+    +   (recents.length
+        ? '<div class="chips" style="margin:0;padding:0;flex-wrap:wrap;overflow:visible">'+recents.map((r,i) =>
+            '<span class="chip" style="gap:6px">'
+            + '<button data-act="runSearch" data-q="'+esc(r)+'" style="font:inherit;color:inherit">'+esc(r)+'</button>'
+            + '<button data-act="delRecent" data-i="'+i+'" aria-label="'+esc(t('del'))+'" style="color:var(--muted-2);display:grid;place-items:center">'+ico('close',12)+'</button>'
+            + '</span>').join('')+'</div>'
+        : '<p class="small muted">'+esc(t('noRecent'))+'</p>')
+    +   '<div class="sec"><h2>'+esc(t('findCat'))+'</h2></div>'
+    +   '<div class="cgrid">'
+    +     CATS.filter(c=>c!=='all').map(c => '<button class="ctile" data-act="catGo" data-cat="'+c+'">'+catGlyph(c,26)+'<span>'+esc(catLabel(c))+'</span></button>').join('')
+    +     '<button class="ctile viewall" data-act="catGo" data-cat="all">'+catGlyph('all',26)+'<span>'+esc(t('viewAll'))+'</span></button>'
+    +   '</div>'
+    +   '<div class="sec"><h2>'+esc(t('popular'))+'</h2></div>'
+    +   '<div class="poplist">'+pop.map((p,i) =>
+      '<button class="poprow" data-act="runSearch" data-q="'+esc(p)+'"><span class="rank num">'+(i+1)+'</span><span>'+esc(p)+'</span></button>').join('')+'</div>'
+    +   '<div style="height:8px"></div>'
+    + '</div>';
+}
+
+/* ---------- product list ---------- */
+function filteredProducts(){
+  const q = S.query.trim().toLowerCase();
+  let list = PRODUCTS.filter(p => {
+    if(S.promoOnly && !p.deal) return false;
+    if(S.cat !== 'all' && p.cat !== S.cat) return false;
+    if(q){
+      const hay = [p.name.ko,p.name.vi,p.name.en,p.name.ja,p.name.zh,p.desc.ko,p.desc.en].join(' ').toLowerCase();
+      if(hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  if(S.sort === 'low') list = list.slice().sort((a,b)=>a.price-b.price);
+  else if(S.sort === 'high') list = list.slice().sort((a,b)=>b.price-a.price);
+  else if(S.sort === 'new') list = list.slice().sort((a,b)=>(b.created||0)-(a.created||0));
+  else list = list.slice().sort((a,b)=> (b.hot?1:0)-(a.hot?1:0) || (b.created||0)-(a.created||0));
+  return list;
+}
+function vList(){
+  const list = filteredProducts();
+  const title = S.promoOnly ? t('promoTitle') : (S.query ? '“'+S.query+'”' : catLabel(S.cat));
+  return subHead(title, '<button class="iconbtn" data-act="goSearch" aria-label="'+esc(t('navSearch'))+'">'+ico('search',21)+'</button>')
+    + '<div class="pad">'
+    +   vChips('plain')
+    +   '<div class="countrow">'
+    +     '<span class="small muted">'+esc(t('countN',{n:list.length}))+'</span>'
+    +     '<label class="sorter">'+esc(sortLabel())+ico('down',13)
+    +       '<select id="sortSel" aria-label="'+esc(t('sortPopular'))+'">'
+    +         SORTS.map(s => '<option value="'+s[0]+'"'+(S.sort===s[0]?' selected':'')+'>'+esc(t(s[1]))+'</option>').join('')
+    +       '</select>'
+    +     '</label>'
+    +   '</div>'
+    +   (list.length
+        ? '<div class="grid">'+list.map(gCard).join('')+'</div>'
+        : '<div class="empty"><div class="art">'+artSVG('box')+'</div><b>'+esc(t('noResult'))+'</b><span>'+esc(t('noResultSub'))+'</span></div>')
+    +   '<div style="height:10px"></div>'
+    + '</div>';
+}
+
+/* ---------- product detail ---------- */
+function vDetail(){
+  const p = P_BY_ID[S.detailId];
+  if(!p) return subHead(t('mainTitle')) + '<div class="pad"></div>';
+  const pct = pctOff(p);
+  const q = S.qty;
+  const slides = [
+    ['', p.art], ['tint', p.art], ['cream', 'box'], ['tint', 'cold'], ['', p.art]
+  ];
+  return '<div class="detailwrap">'
+    + '<div class="gallery">'
+    +   '<div class="dtop">'
+    +     '<button class="hcard" data-act="back" aria-label="'+esc(t('back'))+'">'+ico('back',20)+'</button>'
+    +     '<button class="hcard" data-act="toCart" aria-label="'+esc(t('cartTitle'))+'">'+ico('cart',19)+'</button>'
+    +   '</div>'
+    +   '<div class="gtrack" id="gtrack">'
+    +     slides.map(s => '<div class="gslide '+(s[0]||'')+'">'+artSVG(s[1])+'</div>').join('')
+    +   '</div>'
+    +   '<div class="gcount" id="gcount">1/'+slides.length+'</div>'
+    + '</div>'
+    + '<div class="dbody">'
+    +   '<div class="dbadges">'
+    +     '<span class="dbadge">'+esc(t('coldBadge'))+'</span>'
+    +     (pct ? '<span class="dbadge promo">'+esc(t('promoBadge'))+'</span>' : '')
+    +   '</div>'
+    +   '<h1 class="dtitle">'+esc(L(p.name))+'</h1>'
+    +   '<div class="dprice">'
+    +     (pct?'<span class="pct">'+pct+'%</span>':'')
+    +     '<span class="pval num">'+money(p.price)+'</span>'
+    +     (p.orig && p.orig > p.price ? '<s class="num">'+money(p.orig)+'</s>' : '')
+    +   '</div>'
+    +   '<dl class="inforows">'
+    +     '<div class="inforow"><dt>'+esc(t('infoDelivery'))+'</dt><dd>'+esc(t('deliveryVal'))+'</dd></div>'
+    +     '<div class="inforow"><dt>'+esc(t('infoPay'))+'</dt><dd>'+esc(t('payVal'))+'</dd></div>'
+    +     '<div class="inforow"><dt>'+esc(t('infoOrigin'))+'</dt><dd>'+esc(L(p.origin))+'</dd></div>'
+    +     '<div class="inforow"><dt>'+esc(t('infoKeep'))+'</dt><dd>'+esc(L(KEEP[p.cat]))+'</dd></div>'
+    +   '</dl>'
+    +   '<div class="qtycard">'
+    +     '<div class="stepper">'
+    +       '<button data-act="qMinus" aria-label="-">'+ico('minus',16)+'</button>'
+    +       '<span class="num">'+q+'</span>'
+    +       '<button data-act="qPlus" aria-label="+">'+ico('plus',16)+'</button>'
+    +     '</div>'
+    +     '<div class="sumBox"><small>'+esc(t('sumLbl'))+'</small><b class="num">'+money(p.price*q)+'</b></div>'
+    +   '</div>'
+    +   '<div class="dsec">'
+    +     '<h3>'+esc(t('detailInfo'))+'</h3>'
+    +     '<p class="ddesc">'+esc(L(p.desc))+'</p>'
+    +     '<p class="ddesc" style="margin-top:10px;font-size:12.5px">'+esc(t('detailNote'))+'</p>'
+    +     '<div class="dimageblock">'+artSVG(p.art)+'</div>'
+    +   '</div>'
+    + '</div>'
+    + '<div class="fixbar"><div class="inner">'
+    +   '<button class="hcard '+(wish(p.id)?'on':'')+'" data-act="toggleWish" aria-label="'+esc(t('wish'))+'">'+ico('heart',19)+'</button>'
+    +   '<button class="btn outline" data-act="addCart">'+esc(t('cartBtn'))+'</button>'
+    +   '<button class="btn primary" data-act="buyNow">'+esc(t('buyNow'))+'</button>'
+    + '</div></div>'
+    + '</div>';
+}
+
+/* ---------- cart ---------- */
+function vCart(){
+  const lines = cartLines();
+  const addr = currentAddress();
+  const subtotal = subtotalOf(lines);
+  const delivery = deliveryFor(subtotal, false);
+  const total = subtotal + delivery;
+  const earn = Math.floor(total * 0.01);
+  const head = subHead(t('cartTitle'));
+  if(!lines.length){
+    return head + '<div class="pad"><div class="empty">'
+      + '<div class="art">'+artSVG('box')+'</div>'
+      + '<b>'+esc(t('cartEmpty'))+'</b><span>'+esc(t('cartEmptySub'))+'</span>'
+      + '<button class="btn primary sm" data-act="goHome">'+esc(t('goShop'))+'</button>'
+      + '</div></div>';
+  }
+  return head
+    + '<div class="pad">'
+    + '<div class="cartgrid">'
+    +   '<div class="col1">'
+    +     lines.map(l => '<div class="citem">'
+        + '<span class="cthumb">'+artSVG(l.p.art)+'</span>'
+        + '<span class="cmeta">'
+        +   '<span class="nm">'+esc(L(l.p.name))+'</span>'
+        +   '<span class="row">'
+        +     '<span class="stepper">'
+        +       '<button data-act="lineMinus" data-id="'+l.p.id+'" aria-label="-">'+ico('minus',15)+'</button>'
+        +       '<span class="num">'+l.q+'</span>'
+        +       '<button data-act="linePlus" data-id="'+l.p.id+'" aria-label="+">'+ico('plus',15)+'</button>'
+        +     '</span>'
+        +     '<span class="cline num">'+money(l.line)+'</span>'
+        +   '</span>'
+        + '</span>'
+        + '<button class="cremove" data-act="lineRemove" data-id="'+l.p.id+'" aria-label="'+esc(t('del'))+'">'+ico('close',15)+'</button>'
+        + '</div>').join('')
+    +   '</div>'
+    +   '<div class="col2">'
+    +     '<div class="card">'
+    +       '<div class="cardhead"><h3>'+esc(t('addrTitle'))+'</h3>'
+    +         '<button class="link" data-act="goAddresses">'+esc(t('change'))+'</button></div>'
+    +       (addr
+              ? '<div class="addrline"><span style="color:var(--green);margin-top:2px">'+ico('pin',17)+'</span><span><b>'+esc(addr.name)+' · '+esc(addr.phone)+'</b>'+esc(addr.addr)+(addr.detail?' '+esc(addr.detail):'')+'</span></div>'
+              : '<div class="addrline"><span style="color:var(--green);margin-top:2px">'+ico('pin',17)+'</span><span class="muted">'+esc(t('needAddr'))+'</span></div>'
+                + '<button class="btn light sm block" style="margin-top:10px" data-act="addAddress">'+esc(t('addAddr'))+'</button>')
+    +     '</div>'
+    +     '<div class="card">'
+    +       '<div class="cardhead"><h3>'+esc(t('payTitle'))+'</h3></div>'
+    +       '<button class="radio '+(S.pay==='cod'?'on':'')+'" data-act="setPay" data-pay="cod"><span class="dot"></span><span class="lab">'+esc(t('payCod'))+'</span></button>'
+    +       '<button class="radio '+(S.pay==='transfer'?'on':'')+'" data-act="setPay" data-pay="transfer"><span class="dot"></span><span class="lab">'+esc(t('payTransfer'))+'</span></button>'
+    +       (S.pay==='transfer'
+              ? '<div class="acctbox"><div><div class="bank">'+esc(L(BANK.name))+' · '+esc(L(BANK.holder))+'</div><div class="no">'+esc(BANK.acct)+'</div></div>'
+                + '<button class="copybtn" data-act="copyAcct">'+ico('copy',13)+' '+esc(t('copy'))+'</button></div>'
+              : '')
+    +     '</div>'
+    +     '<div class="card">'
+    +       '<div class="srow"><span>'+esc(t('itemAmount'))+'</span><span class="v num">'+money(subtotal)+'</span></div>'
+    +       '<div class="srow"><span>'+esc(t('shipFee'))+'</span><span class="v num">'+(delivery?money(delivery):esc(t('freeShip')))+'</span></div>'
+    +       '<div class="srow total"><span>'+esc(t('totalPay'))+'</span><span class="v num">'+money(total)+'</span></div>'
+    +       '<div class="earn"><span>'+esc(t('earnPoint'))+'</span><b class="num">'+num3(earn)+' P</b></div>'
+    +     '</div>'
+    +   '</div>'
+    + '</div>'
+    + '</div>'
+    + '<div class="fixbar"><div class="inner">'
+    +   '<button class="btn primary" data-act="placeOrder">'+money(total)+' '+esc(t('orderBtn'))+'</button>'
+    + '</div></div>';
+}
+
+/* ---------- my page ---------- */
+function vMy(){
+  const authed = !isGuest();
+  const bal = authed ? memberPoints() : 0;
+  const name = memberName();
+  const initial = name.slice(0,1);
+  return '<div class="hdr">'
+    + '<div class="grow"><h1 style="text-align:left;font-size:21px">'+esc(t('myTitle'))+'</h1></div>'
+    + '<button class="plainlink" data-act="goSettings">'+esc(t('settings'))+ico('right',14)+'</button>'
+    + '</div>'
+    + '<div class="pad">'
+    +   '<div class="member">'
+    +     '<span class="avatar">'+ico('user',24)+'</span>'
+    +     '<span style="min-width:0">'
+    +       '<span class="nm" style="display:block">'+(authed?esc(name):esc(t('guest')))+'</span>'
+    +       '<span class="sub">'+(authed?esc(MEMBER.email)+' · '+esc(MEMBER.phone):'')+'</span>'
+    +     '</span>'
+    +   '</div>'
+    +   (authed
+        ? '<div class="mcard">'
+          + '<div>'
+          +   '<div class="lbl">'+esc(t('pointsLbl'))+'</div>'
+          +   '<div class="num">'+num3(bal)+'<small>P</small></div>'
+          +   '<div class="hint">'+esc(t('cardHint'))+'</div>'
+          + '</div>'
+          + '<div class="qrwrap">'+qrSVG(MEMBER.id)+'</div>'
+          + '</div>'
+        : '<button class="mcard" style="width:100%;text-align:left" data-act="goLogin">'
+          + '<span><span class="lbl">'+esc(t('guestCta'))+'</span>'
+          + '<span class="num">'+esc(t('login'))+' →</span>'
+          + '<span class="hint">'+esc(t('guestCtaSub'))+'</span></span>'
+          + '<span class="qrwrap" style="display:grid;place-items:center;color:var(--green)">'+ico('qr',40)+'</span>'
+          + '</button>')
+    +   '<div class="menu">'
+    +     '<button data-act="goOrders"><span>'+esc(t('menuOrders'))+'</span><span class="val">'+ico('right',16,'chev')+'</span></button>'
+    +     '<button data-act="goAddresses"><span>'+esc(t('menuAddr'))+'</span><span class="val">'+ico('right',16,'chev')+'</span></button>'
+    +     '<button data-act="goPoints"><span>'+esc(t('menuPoints'))+'</span><span class="val">'+ico('right',16,'chev')+'</span></button>'
+    +     '<button data-act="goInquiries"><span>'+esc(t('menuInq'))+'</span><span class="val">'+ico('right',16,'chev')+'</span></button>'
+    +     '<button data-act="goAbout"><span>'+esc(t('menuAbout'))+'</span><span class="val">'+ico('right',16,'chev')+'</span></button>'
+    +     '<button data-act="goSettings"><span>'+esc(t('menuLang'))+'</span><span class="val">'+esc(langLabel())+ico('right',16,'chev')+'</span></button>'
+    +   '</div>'
+    +   '<div style="height:10px"></div>'
+    + '</div>';
+}
+
+/* ---------- orders ---------- */
+function vOrders(){
+  const list = myOrders();
+  return subHead(t('ordersTitle'))
+    + '<div class="pad">'
+    + (list.length ? list.map(o => {
+        const idx = ['received','preparing','delivering','done'].indexOf(o.status);
+        const steps = [0,1,2,3].map(i => '<i class="'+(i<=idx?'on':'')+'"></i>').join('');
+        const qty = o.items.reduce((a,i)=>a+i.qty, 0);
+        return '<div class="ocard">'
+          + '<div class="ohead"><span class="ono">'+esc(o.id)+'</span>'
+          +   '<span class="pill '+(o.status==='done'?'st-done':o.status==='delivering'?'delivering':'')+'">'+esc(t('st_'+o.status))+'</span></div>'
+          + '<div class="odate">'+esc(fmtDate(o.createdAt))+' · '+esc(o.pay==='transfer'?t('payTransfer'):'COD')+'</div>'
+          + '<div class="oitems">'+o.items.map(i => esc(L(i.name))+' × '+i.qty).join(' · ')+'</div>'
+          + '<div class="ofoot"><span class="steps" aria-hidden="true">'+steps+'</span>'
+          +   '<b class="num">'+money(o.total)+'</b></div>'
+          + '</div>';
+      }).join('')
+      : '<div class="empty"><div class="art">'+artSVG('box')+'</div><b>'+esc(t('noOrders'))+'</b>'
+        + '<button class="btn primary sm" data-act="goHome">'+esc(t('goShop'))+'</button></div>')
+    + '<div style="height:10px"></div>'
+    + '</div>';
+}
+
+/* ---------- addresses ---------- */
+function vAddresses(){
+  const list = addresses();
+  const def = get('vf.addr.default');
+  return subHead(t('addrPageTitle'), '<button class="iconbtn" data-act="addAddress" aria-label="'+esc(t('addAddr'))+'">'+ico('plus',22)+'</button>')
+    + '<div class="pad">'
+    + (list.length ? list.map(a =>
+        '<div class="addr-card '+(a.id===def?'sel':'')+'">'
+        + '<div class="top"><b>'+esc(a.name)+'</b><span class="tiny muted">'+esc(a.phone)+'</span>'
+        +   (a.id===def?'<span class="pill">'+esc(t('defaultBadge'))+'</span>':'')+'</div>'
+        + '<div class="line">'+esc(a.addr)+(a.detail?' '+esc(a.detail):'')+'</div>'
+        + '<div class="acts">'
+        +   '<button class="chipbtn" data-act="selectAddr" data-id="'+a.id+'">'+esc(t('selectAddr'))+'</button>'
+        +   '<button class="chipbtn" data-act="editAddr" data-id="'+a.id+'">'+esc(t('editAddr'))+'</button>'
+        +   (a.id===def?'':'<button class="chipbtn" data-act="setDefaultAddr" data-id="'+a.id+'">'+esc(t('setDefault'))+'</button>')
+        +   '<button class="chipbtn" data-act="askDelAddr" data-id="'+a.id+'">'+esc(t('delAddr'))+'</button>'
+        + '</div>'
+        + '</div>').join('')
+      : '<div class="empty"><div class="art">'+artSVG('box')+'</div><b>'+esc(t('noAddr'))+'</b>'
+        + '<button class="btn primary sm" data-act="addAddress">'+esc(t('addAddr'))+'</button></div>')
+    + '<div style="height:10px"></div>'
+    + '</div>';
+}
+
+/* ---------- points & coupons ---------- */
+function vPoints(){
+  const authed = !isGuest();
+  const bal = authed ? memberPoints() : 0;
+  const tx = authed ? memberTx() : [];
+  return subHead(t('pointsTitle'))
+    + '<div class="pad">'
+    +   '<div class="mcard" style="margin-top:4px">'
+    +     '<div><div class="lbl">'+esc(t('balance'))+'</div>'
+    +     '<div class="num">'+num3(bal)+'<small>P</small></div>'
+    +     '<div class="hint">'+esc(t('cardHint'))+'</div></div>'
+    +     '<div class="qrwrap">'+qrSVG(MEMBER.id)+'</div>'
+    +   '</div>'
+    +   '<div class="sec"><h2>'+esc(t('history'))+'</h2></div>'
+    +   (tx.length ? '<div class="card" style="padding:6px 16px">'+tx.slice(0,20).map(x => {
+          const earn = x.points >= 0;
+          const memo = x.memo || (earn ? t('pointEarnMemo') : t('pointUseMemo'));
+          return '<div class="tx '+(earn?'':'use')+'">'
+            + '<span class="tp">'+(earn?'+':'−')+'</span>'
+            + '<span class="mid"><b>'+esc(memo)+'</b><small>'+esc(fmtShort(x.ts))+(x.amount?' · '+money(x.amount):'')+'</small></span>'
+            + '<span class="amt num">'+ptsText(x.points)+'</span>'
+            + '</div>';
+        }).join('')+'</div>'
+      : '<div class="card"><p class="small muted" style="margin:0">'+esc(t('noHistory'))+'</p></div>')
+    +   '<div class="sec"><h2>'+esc(t('couponTitle'))+'</h2><span class="small muted">'+esc(t('availableN',{n:availableCouponCount()}))+'</span></div>'
+    +   COUPONS.map(c => {
+          const used = couponUsed(c.id);
+          return '<div class="coupon '+(used?'used':'')+'">'
+            + '<div class="ttl">'+esc(L(c.title))+'</div>'
+            + '<div class="cond">'+esc(L(c.cond))+'</div>'
+            + '<div class="meta">'+esc(t('validTo',{d:c.valid}))+'</div>'
+            + '<div class="ccode"><span class="code">'+esc(c.code)+'</span>'
+            +   '<button class="copybtn" data-act="copyCoupon" data-code="'+esc(c.code)+'">'+esc(t('copy'))+'</button></div>'
+            + (used?'<div style="position:absolute;top:12px;right:14px" class="pill st-done">'+esc(t('used'))+'</div>':'')
+            + '</div>';
+        }).join('')
+    +   '<div style="height:10px"></div>'
+    + '</div>';
+}
+
+/* ---------- inquiries ---------- */
+function vInquiries(){
+  const list = myInquiries();
+  return subHead(t('inqTitle'), '<button class="iconbtn" data-act="newInq" aria-label="'+esc(t('newInq'))+'">'+ico('plus',22)+'</button>')
+    + '<div class="pad">'
+    + '<button class="btn primary block" data-act="newInq">'+esc(t('newInq'))+'</button>'
+    + '<div class="sec"><h2>'+esc(t('newInq'))+'</h2></div>'
+    + (list.length ? '<div class="card" style="padding:6px 16px">'+list.map(q =>
+        '<div style="padding:12px 0;border-top:1px solid var(--line)">'
+        + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'
+        +   '<span class="tiny" style="color:var(--green);font-weight:700">'+esc(q.type==='bulk'?t('typeBulk'):t('typeBoss'))+'</span>'
+        +   '<span class="pill '+(q.status==='done'?'st-done':'')+'">'+esc(q.status==='done'?t('statusDone'):t('statusOpen'))+'</span>'
+        + '</div>'
+        + '<p style="margin:7px 0 0;font-size:13px;line-height:1.55">'+esc(q.body)+'</p>'
+        + '<div class="tiny muted" style="margin-top:5px">'+esc(fmtDate(q.ts))+'</div>'
+        + '</div>').join('')+'</div>'
+      : '<div class="empty"><div class="art">'+artSVG('box')+'</div><b>'+esc(t('noInq'))+'</b></div>')
+    + '<div style="height:10px"></div>'
+    + '</div>';
+}
+
+/* ---------- about ---------- */
+function mapSVG(){
+  return '<svg viewBox="0 0 400 250" role="img" aria-label="map" preserveAspectRatio="xMidYMid slice">'
+    + '<rect width="400" height="250" fill="var(--mint)"/>'
+    + '<g fill="var(--card)" opacity=".85">'
+    +   '<rect x="18" y="20" width="96" height="62" rx="8"/><rect x="132" y="20" width="118" height="62" rx="8"/>'
+    +   '<rect x="268" y="20" width="112" height="62" rx="8"/><rect x="18" y="102" width="96" height="70" rx="8"/>'
+    +   '<rect x="132" y="102" width="118" height="70" rx="8"/><rect x="268" y="102" width="112" height="70" rx="8"/>'
+    +   '<rect x="18" y="192" width="96" height="46" rx="8"/><rect x="132" y="192" width="118" height="46" rx="8"/>'
+    +   '<rect x="268" y="192" width="112" height="46" rx="8"/>'
+    + '</g>'
+    + '<g stroke="var(--cream)" stroke-width="10">'
+    +   '<path d="M0 92h400M0 182h400M124 0v250M258 0v250"/>'
+    + '</g>'
+    + '<g stroke="var(--line)" stroke-width="1" opacity=".5"><path d="M0 137h400M191 0v250"/></g>'
+    + '<circle cx="200" cy="137" r="26" fill="var(--green)" opacity=".12"/>'
+    + '<path d="M200 118c-9 0-16 7-16 16 0 11 16 26 16 26s16-15 16-26c0-9-7-16-16-16z" fill="var(--green)"/>'
+    + '<circle cx="200" cy="134" r="5.4" fill="#fff"/>'
+    + '<text x="200" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)" font-family="Pretendard,sans-serif">VINA FRESH</text>'
+    + '</svg>';
+}
+function vAbout(){
+  const feat = (icon, title, body) => '<div class="featcard">'
+    + '<span class="ic">'+ico(icon,20)+'</span>'
+    + '<div><b>'+esc(title)+'</b><p>'+esc(body)+'</p></div></div>';
+  return '<div class="page">'
+    + '<div class="abouthero">'
+    +   '<button class="hcard" style="border:0;background:rgba(255,255,255,.16);color:#fff;width:36px;height:36px" data-act="back" aria-label="'+esc(t('back'))+'">'+ico('back',20)+'</button>'
+    +   '<div class="kick">'+esc(t('aboutKicker'))+'</div>'
+    +   '<h1>'+esc(t('aboutTitle'))+'</h1>'
+    +   '<span class="pillimg" style="opacity:.35">'+leaf(26)+'</span>'
+    + '</div>'
+    + '<div class="pad" style="padding-top:18px">'
+    +   '<p class="ddesc" style="font-size:13.5px">'+esc(t('intro'))+'</p>'
+    +   '<div style="margin-top:16px">'
+    +     feat('leaf', t('freshT'), t('freshB'))
+    +     feat('snow', t('coldT'), t('coldB'))
+    +   '</div>'
+    +   '<div class="sec"><h2>'+esc(t('storeTitle'))+'</h2></div>'
+    +   '<div class="mapcard">'+mapSVG()+'</div>'
+    +   STORES.map((s,i) => '<div class="storecard">'
+    +     '<b>'+esc(t(i===0?'store1':'store2'))+' · '+esc(L(s.name))+'</b>'
+    +     '<p>'+esc(L(s.addr))+'</p>'
+    +     '<p>'+esc(t('hours'))+' '+esc(s.hours)+' · '+esc(t('tel'))+' '+esc(s.tel)+'</p>'
+    +   '</div>').join('')
+    +   '<div style="height:14px"></div>'
+    +   '<button class="btn primary block" data-act="askOrder">'+esc(t('askBtn'))+'</button>'
+    +   '<div style="height:14px"></div>'
+    + '</div>'
+    + '</div>';
+}
+
+/* ---------- settings ---------- */
+function vSettings(){
+  return subHead(t('settings'))
+    + '<div class="pad">'
+    +   '<div class="sec" style="margin-top:8px"><h2>'+esc(t('langTitle'))+'</h2></div>'
+    +   '<div class="card" style="padding:6px">'
+    +     LANGS.map(l => '<button class="opt '+(S.lang===l[0]?'on':'')+'" data-act="setLang" data-lang="'+l[0]+'">'
+        + '<span>'+esc(l[1])+'</span>'+(S.lang===l[0]?'<span class="tick">'+ico('check',18)+'</span>':'')+'</button>').join('')
+    +   '</div>'
+    +   '<div class="menu">'
+    +     '<button data-act="showWelcome"><span>'+esc(t('showWelcome'))+'</span><span class="val">'+ico('right',16,'chev')+'</span></button>'
+    +     (isGuest() ? '' : '<button data-act="askLogout"><span>'+esc(t('logout'))+'</span><span class="val">'+ico('right',16,'chev')+'</span></button>')
+    +   '</div>'
+    +   '<p class="tiny muted" style="margin:18px 0 0;text-align:center">Vina Fresh · v2.0</p>'
+    +   '<div style="height:10px"></div>'
+    + '</div>';
+}
+
+/* ---------- order done ---------- */
+function vDone(){
+  const o = orders().find(x => x.id === S.lastOrder);
+  if(!o) return vHome();
+  return '<div class="page pad"><div class="done">'
+    + '<div class="circ">'+ico('check',34)+'</div>'
+    + '<h1>'+esc(t('doneTitle'))+'</h1>'
+    + '<p>'+esc(t('doneSub'))+'</p>'
+    + '<div class="no"><small>'+esc(t('doneNo'))+'</small><b>'+esc(o.id)+'</b></div>'
+    + '<div class="amt num">'+money(o.total)+'</div>'
+    + (o.pay === 'transfer'
+        ? '<div class="card" style="width:100%;max-width:340px;margin-top:16px;text-align:left">'
+          + '<div class="bank tiny muted">'+esc(L(BANK.name))+' · '+esc(L(BANK.holder))+'</div>'
+          + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px">'
+          +   '<span class="num" style="font-size:15px;font-weight:800">'+esc(BANK.acct)+'</span>'
+          +   '<button class="copybtn" data-act="copyAcct">'+ico('copy',13)+' '+esc(t('copy'))+'</button>'
+          + '</div>'
+          + '<p class="tiny muted" style="margin:10px 0 0;line-height:1.5">'+esc(t('transferNote'))+'</p>'
+          + '</div>'
+        : '')
+    + '<div class="btns">'
+    +   '<button class="btn primary" data-act="toOrders">'+esc(t('viewOrders'))+'</button>'
+    +   '<button class="btn light" data-act="keepShop">'+esc(t('keepShop'))+'</button>'
+    + '</div>'
+    + '</div></div>';
+}
+
+/* ---------- router ---------- */
+function viewFor(view){
+  switch(view){
+    case 'welcome': return vWelcome();
+    case 'login': return vLogin();
+    case 'search': return vSearch();
+    case 'list': return vList();
+    case 'detail': return vDetail();
+    case 'cart': return vCart();
+    case 'my': return vMy();
+    case 'orders': return vOrders();
+    case 'addresses': return vAddresses();
+    case 'points': return vPoints();
+    case 'inquiries': return vInquiries();
+    case 'about': return vAbout();
+    case 'settings': return vSettings();
+    case 'done': return vDone();
+    case 'home':
+    default: return vHome();
+  }
+}
+/* ============================================================
+   Render, events, boot
+   ============================================================ */
+const NAV_VIEWS = ['home','search','list','my'];
+const BAR_VIEWS = ['detail','cart'];
+const STACK = [];
+
+function render(keepScroll){
+  const y = window.scrollY;
+  document.documentElement.lang = S.lang;
+  const app = document.getElementById('app');
+  app.className = (NAV_VIEWS.indexOf(S.view) >= 0 ? 'has-nav ' : '') + (BAR_VIEWS.indexOf(S.view) >= 0 ? 'has-bar' : '');
+  app.innerHTML = viewFor(S.view);
+  renderNav();
+  afterRender();
+  if(keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
+}
+
+function renderNav(){
+  const el = document.getElementById('nav');
+  el.className = 'nav';
+  if(NAV_VIEWS.indexOf(S.view) < 0){ el.innerHTML = ''; el.style.display = 'none'; return; }
+  el.style.display = 'block';
+  const n = cartCount();
+  const active = S.view === 'list' ? S.tab : (S.view === 'home' || S.view === 'search' || S.view === 'my') ? S.view : S.tab;
+  const item = (tab, icon, label) => '<button class="navbtn '+(active===tab?'on':'')+'" data-act="tab" data-tab="'+tab+'">'
+    + ico(icon, 22) + '<span>' + esc(label) + '</span>'
+    + (tab === 'cart' && n ? '<span class="badge num">'+n+'</span>' : '')
+    + '</button>';
+  el.innerHTML = '<div class="inner">'
+    + item('home', 'home', t('navHome'))
+    + item('search', 'search', t('navSearch'))
+    + item('cart', 'cart', t('navCart'))
+    + item('my', 'user', t('navMy'))
+    + '</div>';
+}
+
+function afterRender(){
+  if(S.view === 'home'){
+    const track = document.getElementById('btrack');
+    const dots = document.querySelectorAll('.bdots i');
+    if(track && dots.length){
+      track.addEventListener('scroll', () => {
+        const card = track.children[0];
+        if(!card) return;
+        const i = Math.round(track.scrollLeft / (card.getBoundingClientRect().width + 10));
+        for(let k=0;k<dots.length;k++) dots[k].classList.toggle('on', k === i);
+      }, { passive:true });
+    }
+  }
+  if(S.view === 'detail'){
+    const track = document.getElementById('gtrack');
+    const count = document.getElementById('gcount');
+    if(track && count){
+      const total = track.children.length;
+      track.addEventListener('scroll', () => {
+        const i = Math.min(total, Math.round(track.scrollLeft / track.clientWidth) + 1);
+        count.textContent = i + '/' + total;
+      }, { passive:true });
+    }
+  }
+}
+
+/* ---------- navigation ---------- */
+function snapshot(){
+  return { view:S.view, tab:S.tab, cat:S.cat, query:S.query, sort:S.sort, promoOnly:S.promoOnly, detailId:S.detailId };
+}
+function go(view, patch, replace){
+  if(replace) STACK.length = 0; else STACK.push(snapshot());
+  if(patch) for(const k in patch) S[k] = patch[k];
+  S.view = view;
+  closeModal();
+  render();
+}
+function goTab(tab){
+  const patch = { tab:tab, query:'', promoOnly:false };
+  if(tab === 'home'){ go('home', patch, true); }
+  else if(tab === 'search'){ go('search', patch, true); }
+  else if(tab === 'cart'){ go('cart', patch, true); }
+  else { go('my', patch, true); }
+}
+function goBack(){
+  const p = STACK.pop();
+  if(p){ for(const k in p) S[k] = p[k]; closeModal(); render(); }
+  else go('home', { tab:'home' }, true);
+}
+
+/* ---------- sheets ---------- */
+function langSheet(){
+  openSheet('<h2>'+esc(t('langTitle'))+'</h2>'
+    + LANGS.map(l => '<button class="opt '+(S.lang===l[0]?'on':'')+'" data-act="setLang" data-lang="'+l[0]+'">'
+        + '<span>'+esc(l[1])+'</span>'+(S.lang===l[0]?'<span class="tick">'+ico('check',18)+'</span>':'')+'</button>').join(''));
+}
+function askConfirm(text, okAct, data){
+  let attrs = '';
+  for(const k in (data||{})) attrs += ' data-'+k+'="'+esc(data[k])+'"';
+  openSheet('<h2 style="margin-bottom:16px">'+esc(text)+'</h2>'
+    + '<div class="actions" style="margin-top:4px">'
+    + '<button class="btn light" data-act="closeSheet">'+esc(t('cancel'))+'</button>'
+    + '<button class="btn primary" data-act="'+okAct+'"'+attrs+'>'+esc(t('yes'))+'</button>'
+    + '</div>', { center:true });
+}
+function openAddressForm(id){
+  const a = id ? parse(get('vf.addr.'+id)) : null;
+  openSheet('<h2>'+(a?esc(t('editAddr')):esc(t('newAddr')))+'</h2>'
+    + '<div class="field" style="margin-top:14px"><label for="aName">'+esc(t('addrName'))+'</label>'
+    + '<input class="input" id="aName" value="'+esc(a?a.name:(isGuest()?'':memberName()))+'" autocomplete="name"></div>'
+    + '<div class="field"><label for="aPhone">'+esc(t('addrPhone'))+'</label>'
+    + '<input class="input" id="aPhone" type="tel" inputmode="tel" value="'+esc(a?a.phone:(isGuest()?'':MEMBER.phone))+'" autocomplete="tel"></div>'
+    + '<div class="field"><label for="aAddr">'+esc(t('addrAddr'))+'</label>'
+    + '<textarea class="input" id="aAddr" rows="2" placeholder="'+esc(t('addrPh'))+'" autocomplete="street-address">'+esc(a?a.addr:'')+'</textarea></div>'
+    + '<div class="field"><label for="aDetail">'+esc(t('addrDetail'))+'</label>'
+    + '<input class="input" id="aDetail" value="'+esc(a?a.detail:'')+'" placeholder="'+esc(t('detailPh'))+'"></div>'
+    + '<label class="check" style="margin:6px 0 14px"><input type="checkbox" id="aDef" '+(a&&a.def?'checked':'')+'>'+esc(t('setDefault'))+'</label>'
+    + '<div class="err" id="aErr"></div>'
+    + '<div class="actions"><button class="btn light" data-act="closeSheet">'+esc(t('cancel'))+'</button>'
+    + '<button class="btn primary" data-act="saveAddr" data-id="'+esc(id||'')+'">'+esc(t('saveAddr'))+'</button></div>');
+}
+function openInquiryForm(type){
+  S.inqType = type || 'bulk';
+  openSheet('<h2>'+esc(t('newInq'))+'</h2>'
+    + '<div class="seg" style="margin:14px 0 12px">'
+    +   '<button class="'+(S.inqType==='bulk'?'on':'')+'" data-act="inqPick" data-type="bulk">'+esc(t('typeBulk'))+'</button>'
+    +   '<button class="'+(S.inqType==='boss'?'on':'')+'" data-act="inqPick" data-type="boss">'+esc(t('typeBoss'))+'</button>'
+    + '</div>'
+    + '<div class="field"><label for="iqName">'+esc(t('addrName'))+'</label>'
+    + '<input class="input" id="iqName" value="'+esc(isGuest()?'':memberName())+'"></div>'
+    + '<div class="field"><label for="iqPhone">'+esc(t('contactLbl'))+'</label>'
+    + '<input class="input" id="iqPhone" type="tel" inputmode="tel" value="'+esc(isGuest()?'':MEMBER.phone)+'"></div>'
+    + '<div class="field"><label for="iqBody">'+esc(t('bodyLbl'))+'</label>'
+    + '<textarea class="input" id="iqBody" rows="4" placeholder="'+esc(t('inqPh'))+'"></textarea></div>'
+    + '<div class="err" id="iqErr"></div>'
+    + '<div class="actions"><button class="btn light" data-act="closeSheet">'+esc(t('cancel'))+'</button>'
+    + '<button class="btn primary" data-act="submitInq">'+esc(t('inqSubmit'))+'</button></div>');
+}
+
+/* ---------- actions ---------- */
+function doLogin(){
+  const id = (document.getElementById('liId')||{}).value || '';
+  const pw = (document.getElementById('liPw')||{}).value || '';
+  const err = document.getElementById('loginErr');
+  if(!id.trim()){ if(err) err.textContent = t('needId'); return; }
+  if(!pw.trim()){ if(err) err.textContent = t('needPw'); return; }
+  if(err) err.textContent = '';
+  S.auth = MEMBER.id; sset('vf.auth', MEMBER.id);
+  go('home', { tab:'home', query:'', promoOnly:false }, true);
+  toast(t('loginOk', { name: memberName() }), '🌿');
+}
+function doSignup(){
+  const name = (document.getElementById('siName')||{}).value || '';
+  const id = (document.getElementById('siId')||{}).value || '';
+  const pw = (document.getElementById('siPw')||{}).value || '';
+  const agree = document.getElementById('siAgree');
+  const err = document.getElementById('loginErr');
+  if(!name.trim()){ if(err) err.textContent = t('signupNamePh'); return; }
+  if(!id.trim()){ if(err) err.textContent = t('needId'); return; }
+  if(!pw.trim()){ if(err) err.textContent = t('needPw'); return; }
+  if(!agree || !agree.checked){ if(err) err.textContent = t('agree'); return; }
+  if(err) err.textContent = '';
+  set('vf.name', name.trim());
+  S.auth = MEMBER.id; sset('vf.auth', MEMBER.id);
+  go('home', { tab:'home' }, true);
+  toast(t('signupOk'), '🎉');
+}
+function placeOrder(){
+  const lines = cartLines();
+  if(!lines.length) return;
+  const addr = currentAddress();
+  if(!addr){ toast(t('needAddr'), '📍'); openAddressForm(null); return; }
+  const subtotal = subtotalOf(lines);
+  const delivery = deliveryFor(subtotal, false);
+  const total = subtotal + delivery;
+  const d = new Date();
+  const ymd = '' + d.getFullYear() + pad2(d.getMonth()+1) + pad2(d.getDate());
+  let id = '', guard = 0;
+  do { id = 'VF-' + ymd + '-' + String(Math.floor(100 + Math.random()*900)); guard++; }
+  while(get('vf.order.'+id) && guard < 30);
+  const order = {
+    id: id,
+    member: isGuest() ? 'guest' : MEMBER.id,
+    name: addr.name, phone: addr.phone,
+    address: addr.addr + (addr.detail ? ' ' + addr.detail : ''),
+    pay: S.pay,
+    items: lines.map(l => ({ id:l.p.id, name:l.p.name, price:l.p.price, qty:l.q })),
+    subtotal: subtotal, delivery: delivery, total: total,
+    status: 'received', createdAt: d.toISOString()
+  };
+  set('vf.order.'+id, JSON.stringify(order));
+  if(!isGuest()) addTx('earn', Math.floor(total * 0.01), total, t('pointEarnMemo'));
+  lines.forEach(l => del('vf.cart.'+l.p.id));
+  S.lastOrder = id;
+  go('done', {}, true);
+}
+function saveAddressForm(id){
+  const name = ((document.getElementById('aName')||{}).value || '').trim();
+  const phone = ((document.getElementById('aPhone')||{}).value || '').trim();
+  const addr = ((document.getElementById('aAddr')||{}).value || '').trim();
+  const detail = ((document.getElementById('aDetail')||{}).value || '').trim();
+  const def = document.getElementById('aDef');
+  const err = document.getElementById('aErr');
+  if(!name){ if(err) err.textContent = t('needName'); return; }
+  if(!phone){ if(err) err.textContent = t('needPhone'); return; }
+  if(!addr){ if(err) err.textContent = t('needAddrInput'); return; }
+  const isDef = !!(def && def.checked) || !addresses().length;
+  const rec = { id: id || ('A' + Date.now()), name:name, phone:phone, addr:addr, detail:detail, def:isDef };
+  if(isDef){
+    addresses().forEach(a => { if(a.id !== rec.id){ a.def = false; set('vf.addr.'+a.id, JSON.stringify(a)); } });
+  }
+  saveAddress(rec);
+  closeModal();
+  render(true);
+  toast(t('savedAddr'), '✓');
+}
+function submitInquiry(){
+  const body = ((document.getElementById('iqBody')||{}).value || '').trim();
+  const name = ((document.getElementById('iqName')||{}).value || '').trim();
+  const phone = ((document.getElementById('iqPhone')||{}).value || '').trim();
+  const err = document.getElementById('iqErr');
+  if(!body){ if(err) err.textContent = t('needBody'); return; }
+  const rec = {
+    id: 'Q' + Date.now(),
+    member: isGuest() ? 'guest' : MEMBER.id,
+    type: S.inqType, name: name, phone: phone, body: body,
+    ts: new Date().toISOString(), status: 'open'
+  };
+  set('vf.inq.'+rec.id, JSON.stringify(rec));
+  closeModal();
+  if(S.view !== 'inquiries'){ STACK.push(snapshot()); S.view = 'inquiries'; }
+  render();
+  toast(t('inqSent'), '📨');
+}
+
+/* ---------- click ---------- */
+document.addEventListener('click', function(e){
+  const ov = e.target.classList && e.target.classList.contains('overlay') ? e.target : null;
+  if(ov){ closeModal(); return; }
+  const el = e.target.closest('[data-act]');
+  if(!el) return;
+  const act = el.dataset.act;
+  switch(act){
+    case 'back': goBack(); break;
+    case 'tab': goTab(el.dataset.tab); break;
+    case 'setLang': {
+      const l = el.dataset.lang;
+      if(TEXT[l]){ S.lang = l; set('vf.lang', l); closeModal(); render(true); }
+      break;
+    }
+    case 'langSheet': langSheet(); break;
+    case 'closeSheet': closeModal(); break;
+    case 'goLogin': go('login', { loginTab:'login' }, true); break;
+    case 'browse':
+      S.auth = 'guest'; sset('vf.auth', 'guest');
+      go('home', { tab:'home', query:'', promoOnly:false }, true);
+      toast(t('guestStart'), '👀');
+      break;
+    case 'loginTab': S.loginTab = el.dataset.tab; render(); break;
+    case 'doLogin': doLogin(); break;
+    case 'doSignup': doSignup(); break;
+    case 'social': {
+      const k = el.dataset.k;
+      if(k === 'google' || k === 'apple'){ doLogin(); }
+      else toast(t('socialSoon'), '🕒');
+      break;
+    }
+    case 'forgot': toast(t('forgotMsg'), '🔑'); break;
+    case 'goSearch': go('search', { tab:'search', query:'' }); break;
+    case 'runSearch': runSearch(el.dataset.q || ''); break;
+    case 'delRecent': {
+      const list = recentTerms(); list.splice(parseInt(el.dataset.i,10), 1);
+      set('vf.recent', JSON.stringify(list)); render(true); break;
+    }
+    case 'clearRecent': del('vf.recent'); render(true); break;
+    case 'cat': {
+      const cat = el.dataset.cat;
+      if(el.dataset.mode === 'home'){
+        go('list', { cat:cat, tab:'home', query:'', promoOnly:false });
+      } else {
+        S.cat = cat; render(true);
+      }
+      break;
+    }
+    case 'catGo': go('list', { cat:el.dataset.cat, tab:'search', query:'', promoOnly:false }); break;
+    case 'promoMore': go('list', { promoOnly:true, cat:'all', query:'', tab:'home' }); break;
+    case 'banner': go('list', { cat:el.dataset.cat || 'all', tab:'home', query:'', promoOnly:false }); break;
+    case 'bannerDot': {
+      const track = document.getElementById('btrack');
+      const card = track && track.children[parseInt(el.dataset.i,10)];
+      if(card) card.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' });
+      break;
+    }
+    case 'openProduct': S.detailId = el.dataset.id; S.qty = 1; go('detail', { detailId:el.dataset.id, qty:1 }); break;
+    case 'qMinus': S.qty = Math.max(1, S.qty - 1); render(true); break;
+    case 'qPlus': S.qty = Math.min(99, S.qty + 1); render(true); break;
+    case 'toggleWish': toggleWish(activeProductId()); render(true); break;
+    case 'addCart': {
+      const pid = activeProductId();
+      if(pid){ setCartQty(pid, cartQty(pid) + S.qty); toast(t('added'), '🛒'); render(true); }
+      break;
+    }
+    case 'buyNow': {
+      const pid = activeProductId();
+      if(pid){ setCartQty(pid, cartQty(pid) + S.qty); go('cart', { tab:'cart' }); }
+      break;
+    }
+    case 'quickAdd': {
+      const id = el.dataset.id;
+      setCartQty(id, cartQty(id) + 1);
+      toast(t('added'), '🛒');
+      render(true);
+      break;
+    }
+    case 'toCart': go('cart', { tab:'cart' }); break;
+    case 'linePlus': setCartQty(el.dataset.id, cartQty(el.dataset.id) + 1); render(true); break;
+    case 'lineMinus': setCartQty(el.dataset.id, cartQty(el.dataset.id) - 1); render(true); break;
+    case 'lineRemove': setCartQty(el.dataset.id, 0); render(true); toast(t('removed'), '🗑'); break;
+    case 'setPay': S.pay = el.dataset.pay; render(true); break;
+    case 'copyAcct': copyText(BANK.acct, t('copied'), el); break;
+    case 'copyCoupon': copyText(el.dataset.code, t('codeCopied'), el); break;
+    case 'placeOrder': placeOrder(); break;
+    case 'goHome': go('home', { tab:'home', query:'', promoOnly:false }, true); break;
+    case 'keepShop': go('home', { tab:'home' }, true); break;
+    case 'toOrders': STACK.length = 0; S.tab = 'my'; S.view = 'orders'; closeModal(); render(); break;
+    case 'goOrders': go('orders'); break;
+    case 'goAddresses': go('addresses'); break;
+    case 'goPoints': go('points'); break;
+    case 'goInquiries': go('inquiries'); break;
+    case 'goAbout': go('about'); break;
+    case 'goSettings': go('settings'); break;
+    case 'addAddress': openAddressForm(null); break;
+    case 'editAddr': openAddressForm(el.dataset.id); break;
+    case 'saveAddr': saveAddressForm(el.dataset.id || ''); break;
+    case 'selectAddr': S.addrId = el.dataset.id; sset('vf.addr.sel', el.dataset.id); goBack(); break;
+    case 'setDefaultAddr': {
+      const list = addresses();
+      list.forEach(a => { a.def = (a.id === el.dataset.id); set('vf.addr.'+a.id, JSON.stringify(a)); });
+      set('vf.addr.default', el.dataset.id);
+      S.addrId = el.dataset.id; sset('vf.addr.sel', el.dataset.id);
+      render(true); toast(t('savedAddr'), '✓');
+      break;
+    }
+    case 'askDelAddr': askConfirm(t('delConfirm'), 'delAddr', { id: el.dataset.id }); break;
+    case 'delAddr': deleteAddress(el.dataset.id); closeModal(); render(true); break;
+    case 'newInq': openInquiryForm('bulk'); break;
+    case 'askOrder': openInquiryForm('bulk'); break;
+    case 'inqPick': {
+      S.inqType = el.dataset.type;
+      const seg = el.parentElement;
+      if(seg) Array.prototype.forEach.call(seg.children, (b, i) => b.classList.toggle('on', b.dataset.type === S.inqType));
+      break;
+    }
+    case 'submitInq': submitInquiry(); break;
+    case 'showWelcome': go('welcome', {}, true); break;
+    case 'askLogout': askConfirm(t('logoutConfirm'), 'doLogout'); break;
+    case 'doLogout': S.auth = ''; sdel('vf.auth'); closeModal(); go('welcome', { tab:'home' }, true); break;
+  }
+});
+
+function activeProductId(){ return S.detailId || (S.view === 'detail' ? S.detailId : null); }
+function runSearch(q){
+  q = String(q || '').trim();
+  if(q) addRecent(q);
+  go('list', { query:q, cat:'all', promoOnly:false });
+}
+
+/* ---------- input / change / keys ---------- */
+document.addEventListener('input', function(e){
+  const el = e.target;
+  if(!el || !el.id) return;
+  if(el.id === 'qInput') S.query = el.value;
+});
+document.addEventListener('change', function(e){
+  const el = e.target;
+  if(!el) return;
+  if(el.id === 'sortSel'){ S.sort = el.value; render(true); }
+});
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Enter') return;
+  const el = e.target;
+  if(!el || !el.id) return;
+  if(el.id === 'qInput'){ e.preventDefault(); runSearch(el.value); }
+  else if(el.id === 'liPw'){ e.preventDefault(); doLogin(); }
+  else if(el.id === 'siPw'){ e.preventDefault(); doSignup(); }
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeModal();
+});
+
+/* ---------- boot ---------- */
+seedOnce();
+S.view = S.auth ? 'home' : 'welcome';
+S.tab = 'home';
+render();
+
+</script>
+</body>
+</html>
